@@ -1,0 +1,5 @@
+.work/
+.lake/
+__pycache__/
+.ruff_cache/
+/output/A50-progress.zip

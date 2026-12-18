@@ -1,0 +1,210 @@
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [1/8] Built Proof.Core (2.3s)
+✔ [2/11] Built Proof.Lemmas.Pauli (901ms)
+✔ [3/11] Built Proof.Lemmas.Counts (714ms)
+✔ [4/11] Built Proof.Lemmas.Signs (1.6s)
+✔ [5/11] Built Proof.Lemmas.Flow (2.5s)
+✔ [6/16] Built Proof.Lemmas.Eigen (3.2s)
+✔ [7/16] Built Proof.Lemmas.Block (1.0s)
+✔ [8/16] Built Finite.Local (7.9s)
+✔ [9/16] Built Proof.Lemmas.Barrier (2.7s)
+✔ [10/16] Built Finite.Blocks (1.1s)
+✔ [11/16] Built Proof.Lemmas.Exact (1.1s)
+✔ [12/20] Built Finite.Plan (1.4s)
+✔ [13/20] Built Proof.Lemmas.Code (10s)
+✔ [14/20] Built Bound.Basic (1.2s)
+✔ [15/20] Built Proof.Lemmas.Linear (2.4s)
+✔ [16/20] Built Proof.Lemmas.Lower (839ms)
+✔ [17/26] Built Proof.Lemmas.Affine (679ms)
+✔ [18/27] Built Bound.Signal (1.1s)
+✔ [19/27] Built Bound.Core (1.7s)
+✔ [20/27] Built Bound.Distance (1.0s)
+✔ [21/27] Built Bound.Labels (2.4s)
+✔ [22/29] Built Bound.Density (9.5s)
+✔ [23/29] Built Bound.Prune (1.4s)
+✔ [24/29] Built Bound.Reduce (1.9s)
+✔ [26/34] Built Bound.PruneData (3.1s)
+✔ [27/34] Built Bound.Contract (4.2s)
+✔ [28/34] Built Bound.Seven (1.7s)
+✔ [29/34] Built Bound.Network (1.5s)
+✔ [30/34] Built Bound.Overlap (1.7s)
+✔ [31/34] Built Bound.Lower (886ms)
+✔ [32/34] Built Bound.Stars (1.3s)
+✔ [33/34] Built A50 (4.5s)
+Build completed successfully (34 jobs).
+def Golay.parity : Golay.Bits → Fin 12 → Bool :=
+fun w j => List.foldl (fun a k => a ^^ if h : ↑j + k < 23 then w ⟨↑j + k, h⟩ else false) false [0, 2, 4, 5, 6, 10, 11]
+def Golay.dual : Golay.Bits → Prop :=
+fun w => ∀ (j : Fin 12), Golay.parity w j = false
+def Golay.exactRay : Golay.Wave → Prop :=
+fun ψ => ∃ a, a ≠ (0, 0) ∧ ∀ (w : Golay.Bits), (Golay.dual w → ψ w = a) ∧ (¬Golay.dual w → ψ w = (0, 0))
+def Golay.Layer.valid : Golay.Layer → Prop :=
+fun l => (List.flatMap (fun p => [p.fst, p.snd]) l.gates).Nodup
+def A50.countCX : Golay.Circuit → Nat :=
+fun c => (List.map (fun l => l.gates.length) c.layers).sum
+def A50.Achievable : Nat → Nat → Prop :=
+fun depth budget =>
+  ∃ c,
+    c.layers.length ≤ depth ∧
+      A50.countCX c ≤ budget ∧ (∀ (l : Golay.Layer), l ∈ c.layers → l.valid) ∧ Golay.exactRay (Golay.output c)
+A50.Five.witness :
+  A50.Five.circuit.layers.length = 5 ∧
+    A50.countCX A50.Five.circuit = 44 ∧
+      (∀ (l : Golay.Layer), l ∈ A50.Five.circuit.layers → l.valid) ∧ Golay.exactRay (Golay.output A50.Five.circuit)
+A50.five_layers : A50.Achievable 5 44
+A50.minimum_depth : Golay.Opt 5
+'A50.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.Five.certificate' depends on axioms: [propext]
+'A50.Five.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.five_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.minimum_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+[1, 14, 12, 15, 16, 21, 0, 17, 22, 20, 4]
+[[(1, 19), (14, 6), (12, 11), (15, 3), (16, 13), (21, 10), (0, 8), (17, 5), (22, 9), (20, 7), (4, 2)],
+ [(7, 8), (9, 11), (6, 13), (2, 14), (10, 4), (16, 3), (0, 22), (15, 21), (19, 20), (5, 1), (12, 18)],
+ [(13, 0), (3, 5), (1, 6), (22, 15), (20, 18), (11, 2), (21, 7), (10, 12), (4, 17)],
+ [(21, 1), (8, 3), (0, 10), (14, 12), (2, 20), (17, 22)],
+ [(5, 2), (6, 4), (22, 7), (3, 9), (12, 16), (20, 17), (18, 21)]]
+[3189, 5476616, 1180024, 2377830, 8126628, 6562177, 5382665, 7767041, 24073, 2437186, 1332261, 2883882]
+[3189, 5279, 9547, 18147, 33203, 66406, 132812, 262637, 525274, 1050548, 2097949, 4195898]
+A50.Six.witness :
+  A50.Six.circuit.layers.length = 6 ∧
+    A50.countCX A50.Six.circuit = 43 ∧
+      (∀ (l : Golay.Layer), l ∈ A50.Six.circuit.layers → l.valid) ∧ Golay.exactRay (Golay.output A50.Six.circuit)
+A50.upper {d : Nat} (hd : 5 ≤ d) : A50.Achievable d (if d = 5 then 44 else 43)
+A50.below_five {d b : Nat} (hd : d < 5) : ¬A50.Achievable d b
+'A50.Six.certificate' depends on axioms: [propext]
+'A50.Six.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.six_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.below_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4, 8, 10, 0, 15, 22, 3, 2, 7, 16, 19]
+[[(4, 5), (8, 13), (0, 1), (15, 17), (22, 11), (3, 20), (2, 6), (7, 18), (16, 14), (19, 21)],
+ [(6, 14), (11, 21), (17, 20), (19, 13), (3, 2), (8, 18), (1, 5), (10, 22), (4, 12), (16, 9)],
+ [(7, 1), (20, 11), (9, 13), (22, 12), (5, 17), (18, 6)],
+ [(13, 3), (6, 5), (20, 7), (17, 9), (1, 15), (2, 22), (12, 16)],
+ [(2, 0), (10, 6), (3, 12), (21, 17), (16, 20)],
+ [(11, 2), (5, 16), (12, 18), (6, 19), (17, 22)]]
+[1116327, 1115346, 277580, 2298408, 5440548, 4331548, 2761536, 345192, 2262114, 1380768, 3351624, 3737696]
+A50.count_lower (c : Golay.Circuit) (v : ∀ (l : Golay.Layer), l ∈ c.layers → l.valid)
+  (e : Golay.exactRay (Golay.output c)) : 35 ≤ A50.countCX c
+A50.bounds (d : Nat) :
+  (d < 5 → ∀ (b : Nat), ¬A50.Achievable d b) ∧
+    (5 ≤ d → A50.Achievable d (if d = 5 then 44 else 43)) ∧ ∀ (b : Nat), A50.Achievable d b → 35 ≤ b
+'Bound.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.terminal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.budget_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+def A50.Search : Nat → Nat → Prop :=
+fun d b =>
+  ∃ first r,
+    r.length ≤ min d b ∧
+      (∀ (t : Compact.Stage), t ∈ r → t.legal) ∧
+        have c := { before := Compact.expand first, layers := List.map Compact.Stage.read r };
+        A50.countCX c ≤ b ∧ Golay.exactRay (Golay.output c)
+A50.finite_search (d b : Nat) : A50.Achievable d b ↔ A50.Search d b
+A50.forty_two : (∃ d, A50.Achievable d 42) ↔ A50.Search 42 42
+A50.stabilizes {d b : Nat} (hd : 42 ≤ d) : A50.Achievable d b ↔ A50.Achievable 42 b
+A50.records_iff :
+  (∀ (d b : Nat), A50.Achievable d b ↔ d = 5 ∧ 44 ≤ b ∨ 6 ≤ d ∧ 43 ≤ b) ↔ ¬A50.Search 42 42 ∧ ¬A50.Search 5 43
+'Compact.transition' depends on axioms: [propext, Quot.sound]
+'Compact.normalize' depends on axioms: [propext, Quot.sound]
+'Compact.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.finite_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.forty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.records_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Prune.prepare : List Golay.Local → List Golay.Pair → List Golay.Local → Golay.Wave :=
+fun s g t => List.foldl Golay.applyLocal (List.foldl Golay.applyCX (List.foldl Golay.applyLocal Golay.initial s) g) t
+Prune.minimal {G g : List Golay.Pair} {cs : List Prune.Witness} (ok : Prune.audit G cs = true) (sub : g.Sublist G)
+  (s t : List Golay.Local) (sol : Golay.exactRay (Prune.prepare s g t)) : g = G
+A50.Five.no_deletion {g : List Golay.Pair} (sub : g.Sublist A50.Five.rounds.flatten) (s t : List Golay.Local)
+  (sol : Golay.exactRay (Prune.prepare s g t)) : g = A50.Five.rounds.flatten
+A50.Six.no_deletion {g : List Golay.Pair} (sub : g.Sublist A50.Six.rounds.flatten) (s t : List Golay.Local)
+  (sol : Golay.exactRay (Prune.prepare s g t)) : g = A50.Six.rounds.flatten
+'Prune.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.Five.deletion_certificate' depends on axioms: [propext]
+'A50.Six.deletion_certificate' depends on axioms: [propext]
+'A50.Five.no_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.Six.no_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Labels.Fits : List Nat → (Nat → Bool) → Prop :=
+fun L f =>
+  f 0 = false ∧ ∀ (a : Nat), a ∈ 0 :: L → ∀ (b : Nat), b ∈ 0 :: L → a ^^^ b ∈ 0 :: L → f (a ^^^ b) = (f a ^^ f b)
+def Labels.Viable : List Nat → Prop :=
+fun A =>
+  (∀ (a : Nat), a ∈ A → a < 2 ^ 11) ∧
+    ∀ (f : Nat → Bool),
+      Labels.Fits (Labels.outs ++ A) f →
+        (Golay.dual fun i => f (Labels.column i)) ∧
+          ((∀ (i : Golay.Wire), f (Labels.column i) = false) → ∀ (a : Nat), a ∈ Labels.outs ++ A → f a = false)
+Labels.trace (d : List Golay.Pair) (u : Labels.Frame) (sm : Labels.Small u)
+  (ne : ∀ (p : Golay.Pair), p ∈ d → p.fst ≠ p.snd) :
+  ∃ L,
+    Labels.Covered L u ∧
+      (∀ (a : Nat), a ∈ L → a < 2 ^ 11) ∧
+        L.length + Labels.live u ≤ d.length + 2 * Labels.live (Labels.back d u) ∧
+          ∀ (f : Nat → Bool),
+            Labels.Fits L f →
+              ((Labels.rewind d fun i => f (u i)) = fun i => f (Labels.back d u i)) ∧
+                ((∀ (i : Golay.Wire), f (u i) = false) → ∀ (a : Nat), a ∈ L → f a = false)
+Labels.necessary {s : List Golay.Wire} {gs : List (List Golay.Pair)} (nd : s.Nodup)
+  (ne : ∀ (p : Golay.Pair), p ∈ gs.flatten → p.fst ≠ p.snd) (cost : gs.flatten.length ≤ 42)
+  (ok : Golay.exactRay (Golay.output (Golay.hcx s gs))) :
+  ∃ L,
+    L.length ≤ 41 ∧
+      Labels.Covered L Labels.column ∧
+        (∀ (a : Nat), a ∈ L → a < 2 ^ 11) ∧
+          ∀ (f : Nat → Bool),
+            Labels.Fits L f →
+              (Golay.dual fun i => f (Labels.column i)) ∧
+                ((∀ (i : Golay.Wire), f (Labels.column i) = false) → ∀ (a : Nat), a ∈ L → f a = false)
+A50.auxiliary_limit {s : List Golay.Wire} {gs : List (List Golay.Pair)} (nd : s.Nodup)
+  (valid : ∀ (l : Golay.Layer), l ∈ (Golay.hcx s gs).layers → l.valid) (cost : A50.countCX (Golay.hcx s gs) ≤ 42)
+  (ok : Golay.exactRay (Golay.output (Golay.hcx s gs))) : ∃ A, A.length ≤ 18 ∧ Labels.Viable A
+'Labels.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Labels.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.auxiliary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 30 axiom checks.
+replaying A50
+replaying Finite.Blocks
+replaying Finite.Local
+replaying Finite.Plan
+replaying Bound.Overlap
+replaying Bound.Density
+replaying Bound.PruneData
+replaying Bound.Distance
+replaying Bound.Network
+replaying Bound.Lower
+replaying Bound.Basic
+replaying Bound.Reduce
+replaying Bound.Core
+replaying Bound.Labels
+replaying Bound.Seven
+replaying Bound.Contract
+replaying Bound.Stars
+replaying Bound.Prune
+replaying Bound.Signal
+replaying Proof.Lemmas.Barrier
+replaying Proof.Lemmas.Pauli
+replaying Proof.Lemmas.Flow
+replaying Proof.Lemmas.Block
+replaying Proof.Lemmas.Affine
+replaying Proof.Lemmas.Lower
+replaying Proof.Lemmas.Exact
+replaying Proof.Lemmas.Code
+replaying Proof.Lemmas.Counts
+replaying Proof.Lemmas.Eigen
+replaying Proof.Lemmas.Linear
+replaying Proof.Lemmas.Signs
+replaying Proof.Core
+Kernel replay passed for all project modules.
+golay_44cx_d5.qasm matches A50.Five on wires 0 through 22.
+11 H, 44 CNOTs, 5 layers of widths [11, 11, 9, 6, 7].
+Exactly 2048 equal positive amplitudes on the cyclic dual.
+Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
+The propagated Z checks generate all 4096 words of the cyclic code.
+golay_43cx_d6.qasm matches A50.Six on wires 0 through 22.
+11 H, 43 CNOTs, 6 layers of widths [10, 10, 6, 7, 5, 5].
+Exactly 2048 equal positive amplitudes on the cyclic dual.
+Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
+The propagated Z checks generate all 4096 words of the cyclic code.

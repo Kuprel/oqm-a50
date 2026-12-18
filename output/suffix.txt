@@ -1,0 +1,9 @@
+Found 16 possible support and target label pairs of weight two.
+No weight-one image and no compatible independent triple of weight-two images.
+Retained 1776 local options for the two opening matchings.
+Retained 16 opening layouts including A50.Five.
+At most 42 CNOTs in this family leaves 0 possible layouts.
+At most 43 CNOTs in this family leaves 0 possible layouts.
+At most 44 CNOTs in this family leaves 16 possible layouts.
+Every surviving layout needs all 22 suffix gates.
+Scope is restricted to the ordered suffix of A50.Five with optional deletions.

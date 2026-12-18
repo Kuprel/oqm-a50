@@ -1,0 +1,18 @@
+name = "golay"
+version = "1.0.0"
+defaultTargets = ["A50"]
+
+[[lean_lib]]
+name = "Proof"
+globs = ["Proof.+"]
+
+[[lean_lib]]
+name = "A50"
+
+[[lean_lib]]
+name = "Bound"
+globs = ["Bound.+"]
+
+[[lean_lib]]
+name = "Finite"
+globs = ["Finite.+"]

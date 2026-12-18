@@ -1,0 +1,12 @@
+Positive control with 19 auxiliary labels.
+Rank 31. Triples 71 581 596 901 1435 1581 1682 1939 1984. Pairs 1920 1367 1746 1086 1659 1548 1417 18 85 1112.
+Group order 10200960. Auxiliary budget 18.
+Triples  Representatives  Orbit sum  Expected
+      0                1              1              1
+      1                1           1771           1771
+      2                6        1567335        1567335
+      3              186      924205205      924205205
+      4            42598   408498700610   408498700610
+      5         14219945 144363440795574 144363440795574
+Connected sets visited 886838761, combinations 848057, surplus tests 4147, completion calls 9760.
+No full-rank set with at most five triple labels and at most 18 auxiliary labels.

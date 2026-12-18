@@ -1,0 +1,6 @@
+1989 starting circuits passed the cyclic code check.
+1881594 deletion choices tested.
+55521159 positions and wire pairs passed the initial support filter.
+344334 cases passed the individual generator tests.
+13139683 nodes visited while checking simultaneous generator images.
+0 consistent assignments found in this family.

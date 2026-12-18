@@ -1,0 +1,12 @@
+golay_44cx_d5.qasm matches A50.Five on wires 0 through 22.
+11 H, 44 CNOTs, 5 layers of widths [11, 11, 9, 6, 7].
+Exactly 2048 equal positive amplitudes on the cyclic dual.
+Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
+The propagated Z checks generate all 4096 words of the cyclic code.
+golay_44cx_d5.svg verified all 44 control and target positions.
+golay_43cx_d6.qasm matches A50.Six on wires 0 through 22.
+11 H, 43 CNOTs, 6 layers of widths [10, 10, 6, 7, 5, 5].
+Exactly 2048 equal positive amplitudes on the cyclic dual.
+Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
+The propagated Z checks generate all 4096 words of the cyclic code.
+golay_43cx_d6.svg verified all 43 control and target positions.

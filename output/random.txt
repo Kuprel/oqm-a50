@@ -1,0 +1,46 @@
+Random search log for A50
+All visits and scores include repeats. No failed search proves impossibility.
+
+Clifford moves, initial batch, seed 367642, 3000 restarts of 1900 steps
+3000 12.96s 5703001 moves min43 seen43=9309
+end starts3000 12.96s 5703001 scores best43
+
+Clifford moves, longer batch
+Seed 774660. 1989 starting circuits. Budget 42.
+13000 restarts of 2750 steps. 35763001 scores including the control. Best cost 43. Visits at cost 43 including repeats and control 58134.
+
+Grouped moves, seed 7715559, 1800 restarts of 2700 proposed steps
+run1800 33.44s eval4177552 best47
+final 1800 33.44s eval4177552 best47
+
+Joint XOR shifts, no supplied starting sets
+rank 29, 41 labels, 29 equations, 10624 accepted moves
+1779 1746 1895 1909 1271 1019 1767 1275 2046 1831 1308 1211 569 590 153 1321 739 1430
+Seed 2803629. 18000 starts. 7525533 proposals. 5323390464 shifts scored. 3895008 moves accepted. Best rank 29 of 30.
+
+Joint XOR shifts, pool generated from starts43.txt
+rank 29, 41 labels, 29 equations, 523 accepted moves
+1151 518 97 879 421 1893 683 941 1455 77 685 383 652 714 1538 540 1132 1981
+Seed 250390. 2150 starts. 895157 proposals. 632407637 shifts scored. 462557 moves accepted. Best rank 29 of 30.
+
+Control with 19 auxiliary labels, no supplied starting sets
+rank 30, 42 labels, 30 equations, 710 accepted moves
+781 928 1208 319 561 1037 871 1293 383 424 312 276 1676 256 607 1709 843 1313 285
+Seed 818205. 1100 starts. 502824 proposals. 367345542 shifts scored. 254874 moves accepted. Best rank 30 of 31.
+
+Control with 19 auxiliary labels, seeded from a damaged positive example
+The input line was
+1611 581 596 901 1435 1581 1682 1939 1984 1920 1367 1746 1086 1659 1548 1417 18 85 1112
+The program reported
+rank 29, 42 labels, 30 equations, 1 accepted moves
+1611 581 596 901 1435 1581 1682 1939 1984 1920 1367 71 1086 1659 1548 1417 18 85 1112
+rank 30, 42 labels, 31 equations, 162 accepted moves
+1611 581 596 901 1435 1581 1682 1939 1984 1920 1367 1746 1086 1659 1548 1417 18 85 71
+rank 31, 42 labels, 31 equations, 1051 accepted moves
+1477 581 596 901 1435 1581 1682 1939 1112 1920 1367 1746 1086 1659 1548 1417 18 85 71
+
+Circuit scheduled from the last set. The 11 initial Hadamard wires
+come first, followed by 43 pairs in control-target order.
+1 3 4 5 9 12 14 15 17 20 21 15 7 5 6 9 16 20 13 14 2 12 22 21 7 15 13 14 18 20 11 7 6 21 16 1 15 13 2 4 7 17 21 3 13 2 22 6 18 7 0 21 10 17 22 2 0 1 7 7 8 18 8 20 7 8 19 13 19 16 19 19 10 16 14 10 11 11 2 12 10 4 12 10 6 12 16 6 19 16 20 3 12 5 16 12 18
+An independent forward simulation gave exactly the 2048 cyclic dual words.
+This control has depth 18 and does not improve the six-layer witness.

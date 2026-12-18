@@ -1,0 +1,2 @@
+golay_44cx_d5.qasm budget 43 free initial layers 1
+UNSAT 57327 conflicts
