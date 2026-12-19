@@ -24,11 +24,11 @@ for name in $(awk '/^#print axioms / {print $3}' Audit.lean); do
     fi
     n=$((n+1))
 done
-test "$n" -eq 44
+test "$n" -eq 51
 echo "Passed $n axiom checks."
-replay=$(lake env leanchecker -v Proof Bound Finite A50) || { printf '%s\n' "$replay" >&2; exit 1; }
+replay=$(lake env leanchecker -v Proof Bound Finite lower37 A50) || { printf '%s\n' "$replay" >&2; exit 1; }
 printf '%s\n' "$replay"
-for source in A50.lean Bound/*.lean Finite/*.lean Proof/Core.lean Proof/Lemmas/*.lean; do
+for source in A50.lean Bound/*.lean Finite/*.lean lower37/*.lean Proof/Core.lean Proof/Lemmas/*.lean; do
     module=$(printf '%s' "${source%.lean}" | tr '/' '.')
     printf '%s\n' "$replay" | grep -Fxq "replaying $module"
 done

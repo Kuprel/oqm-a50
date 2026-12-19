@@ -30,6 +30,17 @@ import A50
 #eval A50.Six.plusWires
 #eval A50.Six.rounds
 #eval A50.pulled A50.Six.plusWires A50.Six.rounds
+#check Bound.lower37
+#check Bound.Short.circuit_unit
+#check Bound.Short.model
+#check Bound.Check.impossible
+#print axioms Bound.Short.charge
+#print axioms Bound.Short.small_cut
+#print axioms Bound.Short.circuit_unit
+#print axioms Bound.Short.model
+#print axioms Bound.Check.sound
+#print axioms Bound.Check.impossible
+#print axioms Bound.lower37
 #check A50.count_lower
 #check A50.bounds
 #check Bound.seven_cut

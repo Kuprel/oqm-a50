@@ -1,0 +1,15 @@
+Golay code and even subcode checked. Distances 7 and 8.
+'Bound.Localized.inside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Localized.inside_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Localized.tight_five' does not depend on any axioms
+Cubic vertices 4, subdivisions 7, cap 7. 8 kernels, 1211 halves.
+Cubic vertices 4, subdivisions 8, cap 8. 8 kernels, 1907 halves.
+Cubic vertices 4, subdivisions 9, cap 9. 8 kernels, 2845 halves.
+Cubic vertices 6, subdivisions 8, cap 2. 31 kernels, 14202 halves.
+Cubic vertices 8, subdivisions 7, cap 1. 140 kernels, 22529 halves.
+s=13. Sides 30 x 30. 0 matchings, 0 disconnected, 0 graphs to check.
+s=11. Sides 1155 x 1313. 1217395 matchings, 0 disconnected, 155112 graphs to check.
+s=12. Sides 544 x 1577. 1674652 matchings, 0 disconnected, 12818 graphs to check.
+s=12. 12818 graphs rejected, 4407 on the first pass. 12328 cut splits, 0 integer splits, 25146 integer certificates.
+s=11. 155112 graphs rejected, 155111 on the first pass. 0 cut splits, 0 integer splits, 155112 integer certificates.
+All 167,930 candidate graphs excluded.

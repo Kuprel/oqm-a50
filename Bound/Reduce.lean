@@ -11,6 +11,13 @@ structure Frame (g : Net) (L : List V) : Prop where
   rest : ∀ x, x ∉ L → deg g x = 0 ∨ deg g x = 3
   safe : Safe g L
 
+/-- Allowed relabellings of the edge list, retaining each edge separately. -/
+inductive Reorder : Net → Net → Prop
+  | perm {a b : Net} : a.Perm b → Reorder a b
+  | flip (x y w : Nat) (r : Net) : Reorder (⟨x,y,w⟩::r) (⟨y,x,w⟩::r)
+  | cons {a b : Net} (e : Edge) : Reorder a b → Reorder (e::a) (e::b)
+  | trans {a b c : Net} : Reorder a b → Reorder b c → Reorder a c
+
 structure Same (g r : Net) : Prop where
   size : g.length = r.length
   wt : mass g = mass r
@@ -20,13 +27,14 @@ structure Same (g r : Net) : Prop where
   c : cut g = cut r
   i : inside g = inside r
   t : touch g = touch r
+  order : Reorder g r
 
 theorem Same.trans {a b c : Net} (h : Same a b) (k : Same b c) : Same a c :=
   ⟨h.size.trans k.size,h.wt.trans k.wt,h.maxW.trans k.maxW,h.d.trans k.d,
-   h.l.trans k.l,h.c.trans k.c,h.i.trans k.i,h.t.trans k.t⟩
+   h.l.trans k.l,h.c.trans k.c,h.i.trans k.i,h.t.trans k.t,h.order.trans k.order⟩
 
 theorem Same.pre {g r : Net} (h : Same g r) (e : Edge) : Same (e::g) (e::r) := by
-  refine ⟨by simp [h.size], by simp [h.wt], by simp [h.maxW], ?_,?_,?_,?_,?_⟩ <;>
+  refine ⟨by simp [h.size], by simp [h.wt], by simp [h.maxW], ?_,?_,?_,?_,?_,.cons e h.order⟩ <;>
     funext a <;> simp only [deg_cons,load_cons,cut_cons,inside_cons,touch_cons,h.d,h.l,h.c,h.i,h.t]
 
 theorem Same.move {g r : Net} {L : List V} (h : Same g r) (a : Frame g L) : Frame r L := by
@@ -38,11 +46,11 @@ theorem Same.move {g r : Net} {L : List V} (h : Same g r) (a : Frame g L) : Fram
 theorem samePerm {a b : Net} (h : a.Perm b) : Same a b :=
   ⟨h.length_eq, sum_perm h _, by simp only [h.mem_iff], funext (fun _ => sum_perm h _),
     funext (fun _ => sum_perm h _), funext (fun _ => sum_perm h _),
-    funext (fun _ => sum_perm h _),funext (fun _ => sum_perm h _)⟩
+    funext (fun _ => sum_perm h _),funext (fun _ => sum_perm h _),.perm h⟩
 
 theorem sameFlip (x y : V) (w : Nat) (r : Net) :
     Same (⟨x,y,w⟩::r) (⟨y,x,w⟩::r) := by
-  refine ⟨rfl,rfl,by simp,?_,?_,?_,?_,?_⟩
+  refine ⟨rfl,rfl,by simp,?_,?_,?_,?_,?_,.flip _ _ _ _⟩
   · funext a; simp [Nat.add_comm]
   · funext a; simp [Nat.add_comm]
   · funext a; simp [diff,Bool.xor_comm]

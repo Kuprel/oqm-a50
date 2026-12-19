@@ -1,0 +1,123 @@
+$ ./verify37.sh
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+ℹ [22/49] Replayed lower37.Cuts
+info: lower37/Cuts.lean:153:0: 'Bound.Short.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Cuts.lean:154:0: 'Bound.Short.forced_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Cuts.lean:155:0: 'Bound.Short.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Cuts.lean:156:0: 'Bound.Short.keep_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [29/49] Replayed lower37.Route
+info: lower37/Route.lean:192:0: 'Bound.Short.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [30/49] Replayed lower37.Omit
+info: lower37/Omit.lean:166:0: 'Bound.Short.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [31/49] Replayed lower37.Localized
+info: lower37/Localized.lean:169:0: 'Bound.Localized.inside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Localized.lean:170:0: 'Bound.Localized.inside_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Localized.lean:171:0: 'Bound.Localized.tight_five' does not depend on any axioms
+ℹ [32/49] Replayed lower37.Small
+info: lower37/Small.lean:224:0: 'Bound.Short.small_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [33/49] Replayed lower37.Layers
+info: lower37/Layers.lean:226:0: 'Bound.Short.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Layers.lean:227:0: 'Bound.Short.send_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [34/49] Replayed lower37.ChargeTable
+info: lower37/ChargeTable.lean:223:0: 'Bound.Short.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [35/49] Replayed lower37.Prices
+info: lower37/Prices.lean:13:0: 'Bound.Short.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [36/49] Replayed lower37.Apply
+info: lower37/Apply.lean:95:0: 'Bound.Short.incoming_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [37/49] Replayed lower37.Density
+info: lower37/Density.lean:83:0: 'Bound.Short.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [38/49] Replayed lower37.Expand
+info: lower37/Expand.lean:127:0: 'Bound.Short.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [39/49] Replayed lower37.Unit
+info: lower37/Unit.lean:83:0: 'Bound.Short.circuit_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [40/49] Replayed lower37.Blocks
+info: lower37/Blocks.lean:202:0: 'Bound.Short.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [41/49] Replayed lower37.Check
+info: lower37/Check.lean:237:0: 'Bound.Check.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [42/49] Replayed lower37.Link
+info: lower37/Link.lean:109:0: 'Bound.Short.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [44/49] Replayed lower37.Order
+info: lower37/Order.lean:88:0: 'Bound.Short.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [45/49] Replayed lower37.Board
+info: lower37/Board.lean:99:0: 'Bound.Short.create' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [46/49] Replayed lower37.Coordinates
+info: lower37/Coordinates.lean:121:0: 'Bound.Short.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [47/49] Replayed lower37.Model
+info: lower37/Model.lean:133:0: 'Bound.Short.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [48/49] Replayed lower37.Certificate
+info: lower37/Certificate.lean:913:0: 'Bound.Check.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [49/49] Replayed lower37.Lower
+info: lower37/Lower.lean:19:0: 'Bound.lower37' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (49 jobs).
+Bound.lower37 (c : Circuit) (v : ∀ (l : Layer), l ∈ c.layers → l.valid) (e : exactRay (output c)) :
+  37 ≤ (List.map (fun l => l.gates.length) c.layers).sum
+'Bound.lower37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Short.circuit_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Short.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Check.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying lower37.Board
+replaying lower37.Model
+replaying lower37.Density
+replaying lower37.Localized
+replaying lower37.Layers
+replaying lower37.Expand
+replaying lower37.Apply
+replaying lower37.Unit
+replaying lower37.Blocks
+replaying lower37.Order
+replaying lower37.Certificate
+replaying lower37.Link
+replaying lower37.Lower
+replaying lower37.Prices
+replaying lower37.Small
+replaying lower37.Offers
+replaying lower37.Check
+replaying lower37.Route
+replaying lower37.Coordinates
+replaying lower37.Cuts
+replaying lower37.ChargeTable
+replaying lower37.Omit
+replaying Bound.Overlap
+replaying Bound.Density
+replaying Bound.PruneData
+replaying Bound.Distance
+replaying Bound.Network
+replaying Bound.Paths
+replaying Bound.Lower
+replaying Bound.Basic
+replaying Bound.Reduce
+replaying Bound.Core
+replaying Bound.Labels
+replaying Bound.Seven
+replaying Bound.Contract
+replaying Bound.Stars
+replaying Bound.Prune
+replaying Bound.Charge
+replaying Bound.Signal
+replaying Proof.Lemmas.Barrier
+replaying Proof.Lemmas.Pauli
+replaying Proof.Lemmas.Flow
+replaying Proof.Lemmas.Block
+replaying Proof.Lemmas.Affine
+replaying Proof.Lemmas.Lower
+replaying Proof.Lemmas.Exact
+replaying Proof.Lemmas.Code
+replaying Proof.Lemmas.Counts
+replaying Proof.Lemmas.Eigen
+replaying Proof.Lemmas.Linear
+replaying Proof.Lemmas.Signs
+replaying Proof.Core
+Axiom audit and kernel replay passed for the 37-CNOT lower bound.
+
+$ python3 -B lower37/short.py
+Golay code and even subcode checked. Distances 7 and 8.
+64 arm records, 28,418 admissible unordered triples checked.
+Remaining degrees (3, 4, 4, 5, 5, 5, 5, 5, 5, 5). Rows, columns and extra vertex ([1, 2, 3, 4, 5], (6, 7, 8, 9), 0).
+205 degree sequences, 43 graphs, 42 excluded by one-leaf cuts.
+1 remaining case excluded by two-leaf cuts.
+
+$ mkdir -p .work
+
+$ python3 -B lower37/certificate.py > .work/Certificate.lean
+205 degree sequences, 43 complete graphs, 54,531 leaves, 299 proof blocks.
+$ cmp lower37/Certificate.lean .work/Certificate.lean

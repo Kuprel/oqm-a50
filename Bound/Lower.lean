@@ -15,8 +15,9 @@ theorem no_marks {g : Net} (all : ∀ e ∈ g, e.w = 0) (f : Paint) (z : V) :
     obtain ⟨a,b,c,d⟩ := ih (fun t h => all _ (List.mem_cons_of_mem _ h))
     simp [all _ List.mem_cons_self,a,b,c,d]
 
-theorem size_bound {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
-    (s : Strong ψ F) (e : exactRay ψ) : 36 ≤ n := by
+theorem prepare_frame {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
+    (s : Strong ψ F) (e : exactRay ψ) : ∃ g q, View g q F n ∧ Frame g (wires.map q) ∧ Rigid g (wires.map q) ∧
+      g.length + 23 = 3*n := by
   obtain ⟨g,q,v,ends⟩ := h
   have capacity (f : Paint) (b : bw (fun i => f (q i)) ≤ 6) :
       bw (fun i => f (q i)) ≤ cut g f :=
@@ -71,12 +72,17 @@ theorem size_bound {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
       rw [cov] at a b z ⊢
       exact same_seven a b (seven_cut s e (v.cutBound f) a u).1
         (seven_cut s e (v.cutBound t) b w).1 z
-  have graph := sharp_compress fr rigid
-  have len : L.length = 23 := by simp [L,wires]
   have used := v.book
   have sumd : total (fun i => deg g (q i)) = 23 := by
     rw [total_eq (f:=fun i => deg g (q i)) (g:=fun _ => 1) full]
     rfl
+  exact ⟨g,q,v,fr,rigid,by omega⟩
+
+theorem size_bound {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
+    (s : Strong ψ F) (e : exactRay ψ) : 36 ≤ n := by
+  obtain ⟨g,q,_,fr,r,used⟩ := prepare_frame h s e
+  have graph := sharp_compress fr r
+  have len : (wires.map q).length = 23 := by simp [wires]
   omega
 
 theorem lower (c : Circuit) (v : ∀ l ∈ c.layers, l.valid) (e : exactRay (output c)) :

@@ -16,3 +16,7 @@ globs = ["Bound.+"]
 [[lean_lib]]
 name = "Finite"
 globs = ["Finite.+"]
+
+[[lean_lib]]
+name = "lower37"
+globs = ["lower37.+"]

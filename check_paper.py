@@ -142,7 +142,7 @@ def lean_checks(tex, masks):
     lines.extend("#check " + name for name in names)
     lines.extend([
         "example (c : Circuit) (v : ∀ l ∈ c.layers, l.valid) (e : exactRay (output c)) :",
-        "    36 ≤ (c.layers.map (fun l => l.gates.length)).sum := A50.count_lower c v e",
+        "    37 ≤ (c.layers.map (fun l => l.gates.length)).sum := A50.count_lower c v e",
         "example : (∀ d b, Achievable d b ↔ (d = 5 ∧ 44 ≤ b) ∨ (6 ≤ d ∧ 43 ≤ b)) ↔",
         "    (¬ Search 42 42 ∧ ¬ Search 5 43) := A50.records_iff",
         f"example : reduceChecks checks = {masks} := by decide +kernel",
