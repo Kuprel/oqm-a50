@@ -1,14 +1,25 @@
 # Preparing the quantum Golay logical zero
 
-This is a partial solution to [Open Quantum Problems A50](https://openquantumproblems.com/p/A50). The five-layer construction answers the question about 44 gates affirmatively. The minimum count at each feasible depth remains open.
+This is a partial solution to [Open Quantum Problems A50](https://openquantumproblems.com/p/A50). Write $g(D)$ for the fewest CNOTs that prepare the Golay logical zero exactly, up to global phase, in at most $D$ layers of CNOTs on disjoint pairs. Single-qubit Clifford gates are free, the circuit uses exactly the 23 code qubits, and there are no measurements.
+
+## What improves on the previous best
+
+| | Previous best listed in the catalogue (18 December 2026) | This project, proved in Lean |
+|---|---|---|
+| CNOTs in five layers | 45, by [Tolga Mert Gülebay](https://github.com/jpbruneton/open_quantum_problems/issues/100) | **44**, so $g(5)\le 44$ |
+| Lower bound with arbitrary single-qubit Cliffords | none; Gülebay's bound of 32 covers only Hadamard gates followed by CNOTs | **35 at every depth**, so $g(D)\ge 35$ for all $D$ |
+
+* The 44-CNOT circuit answers the catalogue's question "Can five layers suffice with at most 44 CNOTs?" affirmatively. Since four layers are impossible ([Anson Ye](https://github.com/jpbruneton/open_quantum_problems/issues/140)), five is the minimum depth, and now $35\le g(5)\le 44$.
+* The lower bound allows any single-qubit Clifford gates between the CNOTs, any number of layers and any choice of pairs. Its proof uses no circuit search.
+* `A50.records_iff` reduces the rest of the question to two finite predicates. The current counts (44 at depth five and 43 at every larger depth) are optimal exactly when `A50.Search 42 42` and `A50.Search 5 43` are both false. Both exclusions remain open.
+
+The six-layer witness with 43 CNOTs matches Gülebay's published count and is not an improvement. These comparisons do not establish publication priority.
 
 | Allowed CNOT layers | What Lean proves about the minimum count | Exact circuit |
 |---|---|---|
 | At most 4 | Impossible by Anson Ye's depth obstruction | |
 | 5 | At least 35 and at most 44 | [Drawing](output/golay_44cx_d5.svg) · [OpenQASM](circuits/golay_44cx_d5.qasm) |
 | 6 or more | At least 35 and at most 43 | [Drawing](output/golay_43cx_d6.svg) · [OpenQASM](circuits/golay_43cx_d6.qasm) |
-
-The [A50 catalogue](https://openquantumproblems.com/p/A50) checked on 16 December 2026 credits [Tolga Mert Gülebay](https://github.com/jpbruneton/open_quantum_problems/issues/100) with 45 CNOTs at depth five, 43 at depth six, and a lower bound of 32 for Hadamards followed by CNOTs. Here the lower bound of 35 permits arbitrary interspersed local Cliffords. The six-layer witness matches the published count. The five-layer witness improves the listed count by one. These comparisons do not establish publication priority.
 
 ## Verification
 
