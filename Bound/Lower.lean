@@ -1,4 +1,5 @@
 import Bound.Network
+import Bound.Charge
 
 /-! A gate-count obstruction with no restriction on depth or on the placement
 of single-qubit Cliffords in the Golay circuit model. -/
@@ -15,7 +16,7 @@ theorem no_marks {g : Net} (all : ∀ e ∈ g, e.w = 0) (f : Paint) (z : V) :
     simp [all _ List.mem_cons_self,a,b,c,d]
 
 theorem size_bound {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
-    (s : Strong ψ F) (e : exactRay ψ) : 35 ≤ n := by
+    (s : Strong ψ F) (e : exactRay ψ) : 36 ≤ n := by
   obtain ⟨g,q,v,ends⟩ := h
   have capacity (f : Paint) (b : bw (fun i => f (q i)) ≤ 6) :
       bw (fun i => f (q i)) ≤ cut g f :=
@@ -55,7 +56,22 @@ theorem size_bound {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
       rw [iz,tz,eq,Nat.add_zero]
       intro b
       exact Nat.le_trans (Nat.min_le_left _ _) (capacity f b)
-  have graph := compress fr
+  have cov (f : Paint) : covered g L f = bw (fun i => f (q i)) := by
+    unfold covered
+    rw [(no_marks v.plain f 0).2.2.1,Nat.add_zero]
+    simp [L,sum,bw,total,over,Function.comp_def]
+  have rigid : Rigid g L := by
+    constructor
+    · intro f a
+      rw [cov] at a
+      by_cases h : cut g f ≤ 6
+      · exact (seven_cut s e (v.cutBound f) a h).2
+      · omega
+    · intro f t a b u w z
+      rw [cov] at a b z ⊢
+      exact same_seven a b (seven_cut s e (v.cutBound f) a u).1
+        (seven_cut s e (v.cutBound t) b w).1 z
+  have graph := sharp_compress fr rigid
   have len : L.length = 23 := by simp [L,wires]
   have used := v.book
   have sumd : total (fun i => deg g (q i)) = 23 := by
@@ -64,7 +80,7 @@ theorem size_bound {F : Family} {n : Nat} {ψ : Wave} (h : Realized F n)
   omega
 
 theorem lower (c : Circuit) (v : ∀ l ∈ c.layers, l.valid) (e : exactRay (output c)) :
-    35 ≤ (c.layers.map (fun l => l.gates.length)).sum := by
+    36 ≤ (c.layers.map (fun l => l.gates.length)).sum := by
   obtain ⟨_,st,h⟩ := represent c.before c.layers v
   exact size_bound h st e
 

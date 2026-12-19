@@ -1,0 +1,357 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{E5F3F0}
+\definecolor{slate}{HTML}{405A68}
+\definecolor{rulegrey}{HTML}{A5BFBC}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Brett Kuprel},pdftitle={The Golay logical zero - 44 CNOTs in five layers and a lower bound of 36}}
+\pagestyle{empty}
+\linespread{1.075}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\heading}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\slab}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proofs}[1]{\par\vfill{\color{rulegrey}\hrule height .5pt}\vspace{3pt}%
+  {\footnotesize\color{slate}\raggedright\lead{Lean}\enspace #1\par}}
+\newcommand{\gate}[2]{#1{\to}#2\hspace{.65em}}
+\newcommand{\pluswires}[1]{\lead{H} & $ #1 $ & 11 \\}
+\newcommand{\layer}[3]{\lead{#1} & $ #3 $ & #2 \\}
+\newcommand{\maskrow}[1]{\texttt{#1}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\target}{\lvert 0_L\rangle}
+\newcommand{\src}[2]{\href{https://github.com/Kuprel/oqm-a50/blob/a601317f19a8b915bb5d8ea55e81c6a948ff88ea/#1}{#2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\titleline{Preparing the Golay logical zero}
+{\sffamily\bfseries\fontsize{14.5}{18}\selectfont 44 CNOTs in five layers and a lower bound of 36 at any depth\par}
+{\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
+\href{https://openquantumproblems.com/p/A50}{Open Quantum Problems A50}\quad$\cdot$\quad 18 December 2026\par}
+
+Can five layers suffice with at most 44 CNOTs? Yes. We give the complete circuit and prove that it prepares the logical zero of the $[[23,1,7]]$ quantum Golay code in the prescribed wire order. We also prove a count bound in the other direction. Even with unlimited depth and arbitrary single-qubit Clifford gates, every preparation needs at least 36 CNOTs.
+
+\heading{The model}
+Start with $\lvert 0\rangle^{\otimes 23}$ and use exactly those wires, without measurements or postselection. A layer consists of directed CNOTs on disjoint pairs, with any connectivity. Single-qubit Cliffords are free before, between and after layers. Let $g(D)$ be the minimum count for exact preparation up to global phase in \emph{at most} $D$ layers, or $\infty$ when impossible.
+
+Wire $i$ is the coefficient of $x^i$ for $0\le i\le22$. Over $\F$ let $C$ be spanned by the twelve shifts $x^jp(x)$, $0\le j\le11$, where
+\[
+ p(x)=1+x^2+x^4+x^5+x^6+x^{10}+x^{11},\qquad
+ \target=2^{-11/2}\!\sum_{w\in C^\perp}\lvert w\rangle .
+\]
+The shifts are independent by their distinct leading degrees. Thus $C^\perp$ has dimension 11.
+
+\slab{\lead{Theorem 1.} There is a circuit with exactly 44 CNOTs in five layers of widths $11,11,9,6,7$. Hence $g(5)\le44$. The construction is on page 2.
+
+\smallskip
+\lead{Theorem 2.} Every valid circuit preparing $\target$ uses at least 36 CNOTs. The proof on pages 3--7 constrains the cuts of a graph associated with the circuit. The key extra constraint comes from the overlap of two weight-seven stabilizers.}
+
+\heading{What changes for A50}
+Gülebay [2] obtained 45 gates in five layers and 43 in six. Ye [3] ruled out four layers. Theorem 1 saves one gate at the minimum depth. Gülebay's lower bound of 32 assumes Hadamards followed by CNOTs. Theorem 2 covers all circuits allowed by A50, including changes of local basis between CNOTs. Together these results give
+\[
+ g(D)=\infty\ (D<5),\qquad 36\le g(5)\le44,\qquad 36\le g(D)\le43\ (D\ge6).
+\]
+The minimum nonidentity stabilizer weight gives the estimate of 35 on page 5. To go further we use the structure of the Golay code. Two distinct supports of weight-seven stabilizers have at most three sites in common. This rules out two local configurations in the graph and strengthens the count by one gate.
+
+Our six-layer circuit matches the earlier count. Whether 43 gates suffice in five layers or 42 suffice at any depth remains open. Both theorems are formalized in Lean 4.
+
+\proofs{\lean{A50.Five.witness}\quad \lean{A50.count_lower}\quad \lean{A50.bounds}\quad \lean{Golay.no_four}}
+
+\newpage
+\titleline{The five-layer circuit}
+Apply $H$ on the eleven wires in the first row. In each subsequent row, $a\to b$ denotes a CNOT with control $a$ and target $b$. Read rows from top to bottom. There are no other gates and no output permutation.
+
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\lead{Step}&\lead{Wires or directed pairs}&\lead{Gates}\\
+\hline
+\pluswires{1,14,12,15,16,21,0,17,22,20,4}
+\layer{1}{11}{\gate{1}{19}\gate{14}{6}\gate{12}{11}\gate{15}{3}\gate{16}{13}\gate{21}{10}\gate{0}{8}\gate{17}{5}\gate{22}{9}\gate{20}{7}\gate{4}{2}}
+\layer{2}{11}{\gate{7}{8}\gate{9}{11}\gate{6}{13}\gate{2}{14}\gate{10}{4}\gate{16}{3}\gate{0}{22}\gate{15}{21}\gate{19}{20}\gate{5}{1}\gate{12}{18}}
+\layer{3}{9}{\gate{13}{0}\gate{3}{5}\gate{1}{6}\gate{22}{15}\gate{20}{18}\gate{11}{2}\gate{21}{7}\gate{10}{12}\gate{4}{17}}
+\layer{4}{6}{\gate{21}{1}\gate{8}{3}\gate{0}{10}\gate{14}{12}\gate{2}{20}\gate{17}{22}}
+\layer{5}{7}{\gate{5}{2}\gate{6}{4}\gate{22}{7}\gate{3}{9}\gate{12}{16}\gate{20}{17}\gate{18}{21}}
+\hline
+\end{tabular*}
+\endgroup
+\end{center}
+
+\lead{Where the gate is saved.} The first three rows of CNOTs have the same widths as Gülebay's Table 7 [2]. His final two layers use $8+6$ gates. Here they use $6+7$. The pairings change throughout. In our first layer each control copies an independent bit onto a zero wire. The gate $12\to18$ in layer two fills the last unused wire.
+
+\heading{Proof of Theorem 1}
+No wire repeats in a CNOT row. The eleven Hadamards give equal positive amplitudes on the strings supported on their wires. CNOTs permute strings, so it suffices to recover the support exactly. For a candidate output $w$, undo the gates in reverse order and test that the other twelve input coordinates vanish.
+
+Represent a parity equation by an integer whose bit $i$ is the coefficient of $w_i$. Start with masks $M_i=2^i$. To undo $a\to b$, set $M_b\gets M_b\oplus M_a$. Retain the masks for the twelve wires without a Hadamard, in increasing wire order. Compare them with the twelve target masks $3189\cdot2^j$, since $3189$ encodes $p(x)$.
+
+For each list sweep $j=22,21,\ldots,11$. Take the first mask whose highest set bit is $j$, move it to the front and XOR it into every other row having bit $j$ set. Skip a missing pivot. Each step preserves the simultaneous zeros since the pivot equation is retained. Both lists give exactly the following rows, read across.
+\begin{center}
+\small
+\maskrow{3189, 5279, 9547, 18147, 33203, 66406}\\[2pt]
+\maskrow{132812, 262637, 525274, 1050548, 2097949, 4195898}
+\end{center}
+Thus the support is $C^\perp$, and each of its $2^{11}$ strings has amplitude $2^{-11/2}$. This proves the claim in the original cyclic coordinates.\hfill$\square$
+
+\proofs{\lean{A50.pivot_iff}\quad \lean{A50.pulled_iff}\quad \lean{A50.Five.certificate}\quad \lean{A50.certified}\\
+\lean{Golay.hcx_ray}\quad \lean{A50.Five.matching}\quad \lean{A50.Five.widths}\quad \lean{A50.five_layers}}
+
+\newpage
+\titleline{From Pauli labels to graph cuts}
+\lead{Proof of Theorem 2.} Fix a valid circuit with $m$ CNOTs and exact output. We first build a graph in which every cut separating $h\le6$ output terminals from the rest has at least $h$ edges. We then treat seven terminals separately.
+
+\heading{Six hidden outputs still leave all labels distinguishable}
+For $u\in\F^{23}$, let $F(u)$ be the Pauli label of $Z^u=\prod_i Z_i^{u_i}$ after conjugation by the gates so far. We ignore phases and use bits $(x,z)$ for $X^xZ^z$ on each wire. For $u\ne v$, the product of the conjugates is nonidentity up to phase and has the current state as an eigenvector.
+
+At the output, a Pauli $X^x Z^z$ with this eigenvector must translate $C^\perp$ to itself and have constant sign there. Hence $x\in C^\perp$ and $z\in (C^\perp)^\perp=C$. Nonzero words in these codes have weight at least 8 and 7 respectively [3]. The nonidentity product therefore occupies at least seven wires. Two distinct labels cannot agree on the complement of any six or fewer wires.
+
+\heading{How much a gate can reveal}
+Declare some wires hidden and the rest visible. A $k$-bit description of the visible labels is any encoding of $u$ for which equal encodings imply identical visible Paulis. Initially one bit per visible wire suffices. Let $h$ count hidden wires, so initially $k+h=23$.
+
+Local operations and CNOTs within either side require no extra bits. Across the cut the CNOT $a\to b$ changes only
+\[
+ z_a\gets z_a\oplus z_b,\qquad x_b\gets x_b\oplus x_a.
+\]
+Only one changed bit is visible, so one extra bit suffices. A change of side for a wire also increases $k+h$ by at most one. When hiding it, keep the old encoding. When revealing it, append its two Pauli bits and reduce $h$ by one.
+
+\heading{The circuit graph}
+Begin with 23 isolated vertices, the current wire ends. Insert an edge between the two current ends for each CNOT. Whenever an end reaches degree two, attach a fresh vertex by an edge and move the end to it. The old vertex now has degree three. Adding a gate increases the edge count plus the sum of the current end degrees by three. Moving an end preserves that sum, which therefore finishes at $3m$.
+
+Color the vertices hidden or visible. Follow the color at each current end. The number of crossing gates and changes of side equals the cut size $\delta$. Thus $k+h\le23+\delta$. At the output, $h\le6$ implies $k\ge23$ by distinguishability, so $\delta\ge h$. Isolating any one end now shows its degree is one. We have 23 leaves and $3m-23$ edges.
+
+\lead{Seven terminals.} If $h=7$ and $\delta\le6$, then $k\le22$, so two inputs share an encoding. Their product at the output must be a pure $Z$ on precisely the seven hidden wires, since $X$ weight below eight forces $x=0$. One extra bit, the $Z$ bit on any hidden wire, now distinguishes all such collisions. Thus $k\ge22$ and $\delta=6$.
+
+\proofs{\lean{Golay.eigen_target}\quad \lean{Golay.target_distance}\quad \lean{Bound.Strong}\quad \lean{Bound.Enc}\\
+\lean{Bound.Enc.gate}\quad \lean{Bound.Enc.shift}\quad \lean{Bound.represent}\quad \lean{Bound.terminal_cut}\quad \lean{Bound.seven_cut}}
+
+\newpage
+\titleline{Removing the output leaves}
+We suppress leaves one at a time, recording their number in edge weights. The cut size $\delta$ always counts edges with multiplicity, regardless of weight. We allow parallel edges and loops. A loop contributes two ends to the degree of its vertex.
+
+\heading{A cut inequality that survives suppression}
+Start with all weights zero. For a vertex set $S$, let $r$ count the remaining leaves in $S$, let $I$ be the total weight of edges entirely in $S$, and let $T$ be the total weight of edges touching $S$. Each edge enters either sum at most once. Maintain
+\[
+ r+I\le6\quad\Longrightarrow\quad \min(r+T,6)\le\delta(S). \tag{1}
+\]
+This holds initially by page 3. Maintain also that leaf edges have weight zero, all weights are integers from 0 to 2, and every other vertex of positive degree has degree three.
+
+Two adjacent leaves would give $r=2$ and a cut of size zero. Two leaves with a common neighbor would give a cut of size one around the three vertices. A loop at a leaf's neighbor would give a cut of size zero around that pair. In all three cases the left hypothesis of (1) holds and the conclusion fails.
+
+\heading{One step}
+Take a leaf $\ell$ and its neighbor $v$. The other two edges from $v$ end at nonleaves $a,b$ and have weights $s,t$. It is possible that $a=b$. The cut around $\{\ell,v\}$ has size two, $r=1$ and $I=0$, so (1) forces $1+s+t\le2$. Replace these three edges by a single edge of that weight and discard $\ell,v$.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,62)
+\color{slate}\linethickness{1pt}
+\put(17,17){\line(1,0){120}}\put(77,17){\line(0,1){36}}
+\put(225,17){\line(1,0){120}}
+\put(17,17){\circle*{6}}\put(77,17){\circle*{6}}\put(137,17){\circle*{6}}
+\put(225,17){\circle*{6}}\put(345,17){\circle*{6}}
+\put(17,3){\makebox(0,0){$a$}}\put(77,3){\makebox(0,0){$v$}}\put(137,3){\makebox(0,0){$b$}}
+\put(225,3){\makebox(0,0){$a$}}\put(345,3){\makebox(0,0){$b$}}
+\color{accent}
+\put(77,53){\circle*{8}}\put(88,53){\makebox(0,0){$\ell$}}
+\put(47,29){\makebox(0,0){$s$}}\put(107,29){\makebox(0,0){$t$}}
+\put(67,36){\makebox(0,0){$0$}}
+\put(181,17){\makebox(0,0){\large$\Longrightarrow$}}
+\put(285,30){\makebox(0,0){$1+s+t$}}
+\end{picture}
+\end{center}
+
+\heading{Why the new edge preserves (1)}
+Fix a cut of the smaller graph. If $a,b$ are on the same side, put $\ell,v$ on that side as well. This restores the old graph with the same cut size, $r+I$ and $r+T$.
+
+Otherwise take $a\in S$ and $b\notin S$. Omitting the new edge, write $A=r+I$ and $B=r+T$, so $A\le B$. Assume $A\le6$. We need $\delta\ge\min(B+1+s+t,6)$. Put both removed vertices in $S$ if $A+1+s\le6$. Then (1) on the old graph gives exactly the desired bound. If $A+1+s>6$, put both outside. Now $B+s\ge6$, so (1) gives $\delta\ge6$. Both choices preserve the cut size.
+
+\lead{Lifting a set.} When tracking seven terminals, put both removed vertices in $S$ if and only if $a$ or $b$ lies in $S$. This preserves the cut size and $r+T$, and commutes with unions. Lifting all the way back therefore realizes $r+T$ as an actual count of hidden outputs.
+
+Each step removes two edges and increases total weight by one. After 23 steps the remaining graph is cubic on its used vertices, with $E=3m-69$ edges and total weight $W=23$.
+
+\proofs{\lean{Bound.Safe}\quad \lean{Bound.Frame}\quad \lean{Bound.shape}\quad \lean{Bound.compressSafe}\quad \lean{Bound.squeeze}\quad \lean{Bound.liftRigid}}
+
+\newpage
+\titleline{Local constraints and the first bound}
+We first derive $3W\le2E$ using (1). The load $d_x$ sums the incident weights at $x$, counting loops twice. For a set $S$ of used vertices with $e(S)$ internal edges, we have
+\[
+ D_S=\sum_{x\in S}d_x=I+T,\qquad 3|S|=\delta(S)+2e(S).
+\]
+If $D_S\le13$, then $2I\le D_S$ gives $I\le6$. If also $\delta(S)\le5$, (1) with no leaves gives $T\le\delta(S)$. Substitution yields the useful estimate
+\[
+ D_S+\sum_{e\ \mathrm{internal\ to}\ S}(2-w_e)\le3|S|. \tag{2}
+\]
+Every summand in the second term is nonnegative.
+
+\heading{Three local constraints}
+At a vertex $x$ write $d=d_x$ and number its three edge ends $i=1,2,3$. Let $y_i$ be the vertex across that edge of weight $w_i$ and put $a_i=d_{y_i}-w_i$. We claim
+\[
+ d\le3,\qquad d+a_i\le4,\qquad d+a_i+a_j\le5\quad(i\ne j). \tag{3}
+\]
+For a singleton $D_S\le6$ by the weight limit and $\delta\le3$. Apply (2) to get $d\le3$. For a nonloop, the two endpoints have $D_S\le6$ and $\delta\le4$. Keeping $2-w_i$ in (2) gives the second bound. For two distinct neighbors other than $x$, the three vertices have $D_S\le9$ and $\delta\le5$. Keeping both edge terms gives the third.
+
+A loop gives $d+2-w_i\le3$ by (2), so $a_i\le1$. This and the other single-edge bound give (3). For parallel edges to $y\ne x$, keep both terms in (2) on $\{x,y\}$ to obtain $d+d_y+4-w_i-w_j\le6$. Thus $d+a_i+a_j\le2+d_y\le5$.
+
+\heading{Summing over both ends of every edge}
+With $[z]_+=\max(0,z)$, a first local estimate is
+\[
+ 3d+\sum_i[a_i-1]_+\ \le\ 6+\sum_i[d-w_i-1]_+. \tag{4}
+\]
+For $d=3$, (3) makes the left sum zero and the right sum is $\sum_i(2-w_i)=3$. For $d=2$, each $a_i\le2$ and at most one reaches 2. Some $w_i=0$, so the right sum is at least one. For $d=1$, all $a_i\le2$ or one equals 3 and the others are at most 1. The left sum is at most three. For $d=0$, each $a_i\le3$, giving at most six.
+
+Sum (4) over used vertices. Each positive-part term cancels its counterpart at the opposite end. Since $\sum_x d_x=2W$ and $3|V|=2E$, we get $6W\le4E$. Hence
+\[
+ 69=3W\le 2(3m-69),\qquad 6m\ge207,\qquad m\ge35.
+\]
+With $m=35$, the core would have $E=36$ edges carrying weight $W=23$. To rule this out, we will improve $3W\le2E$ to $11W\le7E$ by using the seven-terminal condition. The stronger proof starts from (3) and replaces (4).
+\proofs{\lean{Bound.budget}\quad \lean{Bound.two}\quad \lean{Bound.three}\quad \lean{Bound.local_bound}\quad \lean{Bound.density}\\
+\lean{Bound.compress}\quad \lean{Bound.balances}\quad \lean{Bound.single}\quad \lean{Bound.loop_budget}}
+
+\newpage
+\titleline{Why seven outputs change the bound}
+\heading{Two small cuts cannot overlap too much}
+Call a set $S$ of used vertices \emph{tight} here if $|S|=4$, $T(S)=7$ and $\delta(S)=6$. The lift on page 4 takes it to seven outputs supporting a pure $Z$ stabilizer. All twelve checks of that support are equal because the difference of any two check rows belongs to $C^\perp$ [3]. They must all be one, as a nonzero word with zero checks has weight at least eight. The XOR of two such supports therefore vanishes or has weight at least eight. Distinct supports have union of size at least eleven.
+
+\lead{Overlap lemma.} If $S,U$ are tight and $T(S\cap U)\ge4$, then $S=U$. To prove this let $H=T(S\cap U)$ and $K=T(S\cup U)$. We have
+\[
+ H+K\le14,\qquad 14+\delta(S\cap U)+\delta(S\cup U)\le H+K+12.
+\]
+Indeed, $14-H-K$ counts the weight between $S\setminus U$ and $U\setminus S$. Each such edge has weight at most two and contributes two to the cut deficit. Thus $K\le10$. Since lifting commutes with unions, both supports coincide and $K=7$. Page 3 gives $\delta(S\cup U)\ge6$, so $\delta(S\cap U)\le H-1$. If $H\le6$, this contradicts (1). Thus $H=7$ and page 3 forces $\delta(S\cap U)=6$. The intersection has even size by cubicity. By (3), two vertices touch weight at most six. Thus the sets coincide.
+
+\heading{Two restrictions on the neighbors of a vertex}
+Write $x$ for the center, $A,B,C$ for the neighbors and $a,b,c$ for the gains $d_A-w_A,d_B-w_B,d_C-w_C$. A neighbor is \emph{marked} on this edge if one of its two other edge ends has gain at least two. The following restrictions apply in every ordering.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\item If $d=1$ and $a=b=c=2$, no neighbor is marked.
+\item If $d=2$, $(a,b,c)=(2,1,1)$ and $w_B,w_C<2$, at most one of $B,C$ is marked.
+\end{enumerate}
+
+Suppose $B$ is marked via an edge to $M$ of gain at least two. In case 1 the marked edge $xB$ has weight zero, since load three at $B$ would forbid a high gain by (3). Choose $A$ on the weight-one edge. In either case $w_B,w_C<d$. At $B$ the load plus the gain back toward $x$ is $d+b=3$, so the gain toward $M$ is exactly two by (3).
+
+The path $A,x,B,M$ is tight, as justified on page 7. In case 1 the star on $x,A,B,C$ is tight too. These sets share $x,A,B$, touching at least $7-2=5$. In case 2 a second mark gives a second tight path through $C$. The shared pair $x,A$ touches at least $7-2-1=4$. In each case $C$ lies outside the first path, contradicting the overlap lemma.
+
+\begingroup\centering
+\setlength{\unitlength}{.9pt}
+\begin{picture}(440,80)
+\small
+\multiput(0,0)(224,0){2}{%
+  \color{slate}\linethickness{.9pt}
+  \qbezier(73,32)(97,20)(121,8)\put(121,8){\circle*{5}}
+  \put(111,5){\makebox(0,0){$C$}}
+  \put(121,56){\line(1,0){52}}\put(173,56){\circle*{5}}
+  \put(183,56){\makebox(0,0){$M$}}
+  \qbezier(73,32)(97,44)(121,56)\put(121,56){\circle*{5}}
+  \put(111,59){\makebox(0,0){$B$}}
+  \color{accent}\linethickness{1.8pt}
+  \put(21,32){\line(1,0){52}}\put(21,32){\circle*{6}}\put(73,32){\circle*{6}}
+  \put(21,19){\makebox(0,0){$A$}}\put(73,19){\makebox(0,0){$x$}}}
+\color{accent}\linethickness{1.8pt}
+\qbezier(73,32)(97,44)(121,56)\put(121,56){\circle*{6}}
+\put(108,75){\makebox(0,0){\lead{Case 1.}\enspace Star and path}}
+\put(332,75){\makebox(0,0){\lead{Case 2.}\enspace Two paths}}
+\color{slate}\linethickness{.9pt}
+\put(345,8){\line(1,0){52}}\put(397,8){\circle*{5}}
+\put(407,8){\makebox(0,0){$N$}}
+\end{picture}\\[4pt]
+{\small\color{slate}Heavy edges mark the common part of the two sets. The gain from $C$ to $N$ is two.}\par
+\endgroup
+
+\proofs{\lean{Bound.same_seven}\quad \lean{Bound.cross_count}\quad \lean{Bound.common7}\quad \lean{Bound.force_common}\\
+\lean{Bound.High}\quad \lean{Bound.tight_path}\quad \lean{Bound.limit_one}\quad \lean{Bound.limit_two}}
+
+\newpage
+\titleline{The final count}
+\heading{Checking the path and star}
+A gain of two rules out a loop by (2). Also $B$ cannot equal $x$ or $A$. Otherwise (2) on $\{x,A\}$ gives $d+d_A+4-w_A-w_B\le6$, impossible since $d_A=2+w_A$ and $w_B<d$. This argument also works for $C$. Thus the three indicated edges of the path are distinct, even if $M$ returns to an earlier vertex. For the star all three gains are two, so its three ends at $x$ also represent distinct edges.
+
+For either shape the four loads, with repetitions, sum to seven plus the three edge weights. Adding the three terms $2-w_e$ gives 13. If a vertex repeats, dropping each duplicate loses at most three, still exceeding three times the number of distinct vertices. The cut is then at most three, contradicting (2). With four distinct vertices any extra internal edge gives a cut of at most four and again contradicts (2). Thus there are exactly three internal edges, $\delta=6$ and $T=7$. In particular the unused edge $xC$ of the path must leave it. Removing a leaf of this tree reduces $T$ by at most its gain from its parent, giving the shared weights used on page 6.
+
+\heading{An integer inequality at each vertex}
+For an edge of weight $w$ from a vertex of load $d$ to one of load $f$, let $h,k$ be the marks at the sending and receiving ends, written as bits. Send the following amount $P(w,d,f,h,k)$ in that direction. Send zero in all unlisted cases.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}cccll@{}}
+\lead{Weight $w$}&\lead{Load $d$}&\lead{Load $f$}&\lead{Condition}&\lead{Amount}\\
+\hline
+0 & 3 & any & any & 8\\
+0 & 2 & $\le1$ & $h=0$ & 3\\
+0 & 2 & $\le1$ & $h=1$ & $4$ if $f=k=1$, otherwise $5$\\
+1 & 3 & any & any & 4\\
+1 & 2 & $\le2$ & any & $h$\\
+1 & 1 & $2$ & any & $1-k$\\
+\hline
+\end{tabular}
+\end{center}
+For each vertex the incoming and outgoing transfers obey
+\[
+ 11d+\sum P_{\rm in}\ \le\ 21+\sum P_{\rm out}. \tag{5}
+\]
+Here is the full finite check. Enumerate three weights in $\{0,1,2\}$, three gains in $\{0,1,2,3\}$ and three neighbor marks $k_i\in\{0,1\}$. Set $d=\sum w_i$, $f_i=w_i+a_i$. Keep $f_i\le3$, (3) and both restrictions on page 6. Set $h_i=1$ exactly when another gain at the center is at least two. Evaluate the table in both directions. All 2,545 surviving ordered tuples satisfy (5), with $432$, $819$, $846$ and $448$ cases at loads $0,1,2,3$ respectively.
+
+Summing (5) cancels every transfer. Since $3|V|=2E$ we get $22W\le14E$. At $m=35$ this would demand $253\le252$. In general,
+\[
+ 253=11W\le7E=7(3m-69),\qquad 21m\ge736,\qquad \boxed{m\ge36}.
+\]
+\proofs{\lean{Bound.tight_four}\quad \lean{Bound.transfer}\quad \lean{Bound.table}\quad \lean{Bound.local_charge}\\
+\lean{Bound.sharp_density}\quad \lean{Bound.sharp_compress}\quad \lean{Bound.size_bound}\quad \lean{Bound.lower}}
+
+\newpage
+\titleline{What remains open}
+The six-layer witness in the accompanying source has 43 CNOTs with widths $10,10,6,7,5,5$. The same parity calculation as on page 2 certifies it. This matches Gülebay [2]. There are two ways an improved count could change the bounds on page 1.
+
+\heading{Two finite questions}
+Write $A(D,b)$ for the existence of a valid exact circuit within depth $D$ and budget $b$. In Lean, $\mathsf{Search}(D,b)$ restricts the same question to an initial local block and at most $\min(D,b)$ nonempty stages. Each stage is a matching of 1 to 11 CNOTs followed by another local block. The sum of the stage widths must be at most $b$.
+
+A block chooses one of 24 words per wire. In execution order the words are $S^a$ followed by one of $\varnothing,HSSH,H,HS,HSS,HSSS$, with $0\le a<4$ and $\varnothing$ the empty word. For each word, prepending either $H$ or $S$ gives a listed representative up to a common nonzero scalar. Lean checks these 48 identities on an arbitrary amplitude pair. Gates on different wires commute, so this reduces every local list. Absorb empty layers into the adjacent local block. Each remaining layer costs at least one gate. This proves $A(D,b)\iff\mathsf{Search}(D,b)$.
+
+\slab{\lead{Exact criterion.} The equalities $g(5)=44$ and $g(D)=43$ for every $D\ge6$ hold together if and only if both $\mathsf{Search}(5,43)$ and $\mathsf{Search}(42,42)$ are false.}
+
+Indeed, any circuit of cost at most 42 fits into 42 nonempty layers or fewer. If both searches fail, the witnesses and the integer budgets force the equalities. Conversely, those equalities and Ye's exclusion below depth five rule out both searches. The equivalence leaves both searches undecided.
+
+\heading{What deleting gates can establish}
+For either of our ordered CNOT lists, keep any subsequence and allow arbitrary single-qubit Cliffords before and after the entire subsequence. In this model every successful subsequence is the full list. Here is how the certificates cover even simultaneous deletions.
+
+Omit one position. The certificate selects an input $Z_i$ and starts both possible support masks at $\{i\}$. For each remaining $a\to b$, add $b$ to the $X$ mask if it contains $a$, and add $a$ to the $Z$ mask if it contains $b$. Keeping old positions covers every further omission or cancellation. Final local gates preserve containment in the union.
+
+For a target Pauli the twelve checks of its $X$ component vanish and those of its $Z$ component are all equal [3]. Thus the XOR of four checks annihilates either component. Each certificate step isolates one wire in the remaining union by such an XOR, forcing both bits there to vanish. The union empties, contradicting a nonidentity image of $Z_i$. The argument depends on retaining the ordered pairs and allowing local gates only at the two ends. Changing pairings or inserting intermediate local gates falls outside this conclusion.
+
+\proofs{\lean{A50.Six.witness}\quad \lean{Compact.transition}\quad \lean{Compact.normalize}\quad \lean{Compact.pack}\\
+\lean{A50.finite_search}\quad \lean{A50.forty_two}\quad \lean{A50.records_iff}\quad \lean{Prune.minimal}\\
+\lean{A50.Five.no_deletion}\quad \lean{A50.Six.no_deletion}}
+
+\newpage
+\titleline{Verification and prior work}
+\heading{What the formal statements mean}
+In \src{Proof/Core.lean}{Ye's circuit model}, local gates are lists of $H$ and $S=\mathrm{diag}(1,i)$, which generate the single-qubit Clifford group up to phase. A layer contains a CNOT list and a following local list. Validity requires all endpoints within that layer to be distinct. A circuit also has an initial local list. All wire indices belong to $\{0,\ldots,22\}$.
+
+Lean represents amplitudes by Gaussian integers, omitting the same $1/\sqrt{2}$ factor at every entry for each Hadamard. The predicate \lean{Golay.exactRay} requires a common nonzero value on all words passing the twelve checks and zero elsewhere. Restoring the omitted factors gives a unit vector, so its remaining common freedom is a phase. The definition uses the given coordinates throughout.
+
+In \texttt{A50.lean}, \lean{A50.Achievable} is the predicate $A(D,b)$ of page 8. Theorem 1 certifies a particular ordered circuit. Theorem 2 quantifies over every valid circuit with exact output. The combined theorem \lean{A50.bounds} gives the inequalities on page 1. The finite reduction and deletion tests on page 8 supply no hypotheses to either result.
+
+\heading{Reproducing the checks}
+The project includes the \src{circuits/golay_44cx_d5.qasm}{OpenQASM circuit}, \src{check.py}{standalone simulator}, proof guide and verification log. The proof of 36 uses the accompanying files \texttt{Bound/Paths.lean} and \texttt{Bound/Charge.lean}. From the project root run
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+\item \texttt{python3 check\_paper.py} to check the schedules, exact amplitudes, masks, distances and local inequalities using only the Python standard library.
+\item \texttt{./verify.sh} to build with Lean 4.33.0, check the axiom reports, replay the project modules in the kernel and check the paper's Lean references.
+\end{itemize}
+Neither theorem depends on the exploratory searches. The finite verification of (5) checks an integer inequality for every admissible local tuple.
+
+\heading{Sources and credit}
+{\small
+[1] A. Paetznick and B. W. Reichardt, \href{https://arxiv.org/abs/1106.2190v2}{\emph{Fault-tolerant ancilla preparation and noise threshold lower bounds for the 23-qubit Golay code}}, Quantum Information and Computation 12 (2012), 1034--1080. Section 6 asks for the fewest CNOTs subject to depth bounds.
+
+[2] T. M. Gülebay, \href{https://doi.org/10.5281/zenodo.24938991}{\emph{State Preparation and Syndrome Extraction for Quantum Error Correction}}, v1.0 (2026), Section 9.3, Tables 6--7. The \href{https://github.com/jpbruneton/open_quantum_problems/issues/100}{deposited circuits} give the cyclic order.
+
+[3] A. Ye, \href{https://github.com/ansonye42/golay-depth-five/tree/f4828a33fb342f7388dc00fabd3dbfb62d2e60ae}{\emph{Five CNOT layers are necessary and sufficient for the quantum Golay logical zero}}, v1.0.0 (2026). We use his model, amplitude and Pauli lemmas, and depth obstruction under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The \src{Proof/NOTICE.md}{source notice} lists the single syntax change.
+
+[4] L. Eriksson, \href{https://airr.science/papers/ARR-2026-08JXTCTVG899DR0P/ARR-2026-08JXTCTVG899DR0P-v1.pdf}{\emph{Exact Rank-Width, Universal Lower Bounds, and Certified Preparation Circuits for the $[[23,1,7]]_2$ Quantum Golay State}}, v1 (2026). This working paper reports a bound of 27 in a broader model allowing ancillas and adaptive measurements.
+\par}
+\smallskip
+{\footnotesize\color{slate}\lead{AI use.} OpenAI Codex packaged the Lean project, developed and formalized the improvement to 36, wrote this paper and ran the checks. Claude assisted with an earlier README revision.\par}
+\end{document}

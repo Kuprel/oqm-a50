@@ -32,6 +32,27 @@ import A50
 #eval A50.pulled A50.Six.plusWires A50.Six.rounds
 #check A50.count_lower
 #check A50.bounds
+#check Bound.seven_cut
+#check Bound.force_common
+#check Bound.limit_one
+#check Bound.limit_two
+#print Bound.transfer
+#check Bound.sharp_density
+#check Bound.sharp_compress
+#print axioms Bound.table
+#print axioms Bound.seven_cut
+#print axioms Bound.same_seven
+#print axioms Bound.liftRigid
+#print axioms Bound.force_common
+#print axioms Bound.tight_path
+#print axioms Bound.limit_two
+#print axioms Bound.limit_one
+#print axioms Bound.local_charge
+#print axioms Bound.sharp_density
+#print axioms Bound.sharp_compress
+#print axioms Bound.size_bound
+#print axioms A50.Five.widths
+#print axioms A50.Six.widths
 #print axioms Bound.compress
 #print axioms Bound.terminal_cut
 #print axioms A50.count_lower

@@ -3,7 +3,6 @@ import Proof.Lemmas.Affine
 import Bound.Lower
 import Bound.Labels
 import Bound.PruneData
-import Bound.Stars
 
 /-!
 # CNOT counts for the cyclic Golay logical zero
@@ -246,17 +245,17 @@ theorem upper {d : Nat} (hd : 5 ≤ d) : Achievable d (if d = 5 then 44 else 43)
 
 /-- This applies to any number of layers, with arbitrary intervening local Cliffords. -/
 theorem count_lower (c : Circuit) (v : ∀ l ∈ c.layers, l.valid)
-    (e : exactRay (output c)) : 35 ≤ countCX c :=
+    (e : exactRay (output c)) : 36 ≤ countCX c :=
   Bound.lower c v e
 
-theorem budget_lower {d b : Nat} (h : Achievable d b) : 35 ≤ b := by
+theorem budget_lower {d b : Nat} (h : Achievable d b) : 36 ≤ b := by
   obtain ⟨c,_,u,v,e⟩ := h
   exact Nat.le_trans (count_lower c v e) u
 
 theorem bounds (d : Nat) :
     (d < 5 → ∀ b, ¬ Achievable d b) ∧
     (5 ≤ d → Achievable d (if d = 5 then 44 else 43)) ∧
-    (∀ b, Achievable d b → 35 ≤ b) :=
+    (∀ b, Achievable d b → 36 ≤ b) :=
   ⟨fun h _ => below_five h, upper, fun _ => budget_lower⟩
 
 

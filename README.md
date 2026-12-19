@@ -1,31 +1,38 @@
 # Preparing the quantum Golay logical zero
 
-This is a partial solution to [Open Quantum Problems A50](https://openquantumproblems.com/p/A50). Write $g(D)$ for the fewest CNOTs that prepare the Golay logical zero exactly, up to global phase, in at most $D$ layers of CNOTs on disjoint pairs. Single-qubit Clifford gates are free, the circuit uses exactly the 23 code qubits, and there are no measurements.
+[Paper (PDF)](output/pdf/A50.pdf) · [LaTeX source](A50.tex) · [Guide to the Lean proof](PROOF.md) · [Verification log](output/verification.txt)
 
-## What improves on the previous best
+**Five layers suffice with 44 CNOTs. Every preparation needs at least 36 CNOTs, even with unlimited depth.** These are partial results for [Open Quantum Problems A50](https://openquantumproblems.com/p/A50). Write $g(D)$ for the minimum CNOT count at depth **at most** $D$. There are 23 wires, arbitrary connectivity, disjoint pairs within each layer and free single-qubit Cliffords before, between and after layers. Preparation is exact up to global phase.
 
-| | Previous best listed in the catalogue (18 December 2026) | This project, proved in Lean |
+| Allowed CNOT layers | Bound on the minimum count | Verified circuit |
 |---|---|---|
-| CNOTs in five layers | 45, by [Tolga Mert Gülebay](https://github.com/jpbruneton/open_quantum_problems/issues/100) | **44**, so $g(5)\le 44$ |
-| Lower bound with arbitrary single-qubit Cliffords | none; Gülebay's bound of 32 covers only Hadamard gates followed by CNOTs | **35 at every depth**, so $g(D)\ge 35$ for all $D$ |
+| At most 4 | Impossible by [Anson Ye](https://github.com/jpbruneton/open_quantum_problems/issues/140) | |
+| 5 | $36 \le g(5) \le 44$ | [Drawing](output/golay_44cx_d5.svg) · [OpenQASM](circuits/golay_44cx_d5.qasm) |
+| 6 or more | $36 \le g(D) \le 43$ | [Drawing](output/golay_43cx_d6.svg) · [OpenQASM](circuits/golay_43cx_d6.qasm) |
 
-* The 44-CNOT circuit answers the catalogue's question "Can five layers suffice with at most 44 CNOTs?" affirmatively. Since four layers are impossible ([Anson Ye](https://github.com/jpbruneton/open_quantum_problems/issues/140)), five is the minimum depth, and now $35\le g(5)\le 44$.
-* The lower bound allows any single-qubit Clifford gates between the CNOTs, any number of layers and any choice of pairs. Its proof uses no circuit search.
-* `A50.records_iff` reduces the rest of the question to two finite predicates. The current counts (44 at depth five and 43 at every larger depth) are optimal exactly when `A50.Search 42 42` and `A50.Search 5 43` are both false. Both exclusions remain open.
+## What changes for A50
 
-The six-layer witness with 43 CNOTs matches Gülebay's published count and is not an improvement. These comparisons do not establish publication priority.
+* **One fewer gate at the optimal depth.** The catalogue lists [Tolga Mert Gülebay’s circuits](https://github.com/jpbruneton/open_quantum_problems/issues/100) with 45 CNOTs in five layers and 43 in six. Our five-layer schedule uses widths 11, 11, 9, 6 and 7. It prepares the exact target in the original cyclic order. Our six-layer circuit matches the earlier count.
+* **A lower bound for the full circuit model.** Gülebay’s [bound of 32](https://doi.org/10.5281/zenodo.24938991) assumes Hadamards followed by CNOTs. The proof here allows arbitrary changes of local Clifford basis throughout. The minimum stabilizer weight gives 35. The overlap of weight-seven Golay supports rules out 35 as well. Pages 3–7 give the proof, including the entire finite inequality used in the last step.
+* **The exact optimum remains open.** A 43-CNOT circuit in five layers or a 42-CNOT circuit at any depth would improve an upper bound. The theorem `A50.records_iff` shows that excluding both possibilities would determine the full curve. Neither exclusion is assumed or proved.
 
-| Allowed CNOT layers | What Lean proves about the minimum count | Exact circuit |
-|---|---|---|
-| At most 4 | Impossible by Anson Ye's depth obstruction | |
-| 5 | At least 35 and at most 44 | [Drawing](output/golay_44cx_d5.svg) · [OpenQASM](circuits/golay_44cx_d5.qasm) |
-| 6 or more | At least 35 and at most 43 | [Drawing](output/golay_43cx_d6.svg) · [OpenQASM](circuits/golay_43cx_d6.qasm) |
+The comparison is with the A50 catalogue on 18 December 2026. The [paper](output/pdf/A50.pdf) gives the references and distinguishes the circuit models.
 
 ## Verification
 
-Run `./verify.sh` in this directory with Lean and Lake from the pinned toolchain and Python 3. The project uses the Lean standard library and has no Mathlib dependency. The script builds the formalization, audits the printed axioms, replays each module with `leanchecker`, and runs the independent circuit checks. The saved [verification log](output/verification.txt) includes the exact statements and the printed circuits. Run `python3 draw.py` to regenerate the vector drawings and verify the coordinates of the symbols against the schedules.
+Run the checks from the project root.
 
-The proofs start in [A50.lean](A50.lean). The code under [Proof](Proof/NOTICE.md) is attributed to [Anson Ye](https://github.com/ansonye42/golay-depth-five/tree/f4828a33fb342f7388dc00fabd3dbfb62d2e60ae). It supplies the model, general lemmas and impossibility of four layers. The directory contains a license and a list of changes. The new schedules, verification by row reduction and gate-count lower bound are in this project separately.
+| Command | What it checks |
+|---|---|
+| `python3 check_paper.py` | Python standard library only. Compare the printed five-layer schedule with Lean and OpenQASM, simulate both circuits exactly, check the parity masks, code distances and overlaps, all single-omission obstructions, and inequalities (4) and (5). |
+| `./verify.sh` | Build with Lean 4.33.0 and Lake, audit the axioms, replay all library modules with `leanchecker`, then run the Python checks with Lean typechecking of the manuscript references, main statements, schedules, masks and transfer table. |
+| `uv run render.py --check` | Rebuild with Tectonic and compare page text and drawing commands with the supplied PDF. To regenerate the PDF use `uv run render.py`. |
+
+The Lean project uses the standard library and has no Mathlib dependency. The [saved log](output/verification.txt) prints the model, theorem statements, axiom reports and circuits. Run `python3 draw.py` to regenerate the circuit drawings and verify their coordinates.
+
+[Anson Ye’s proof](Proof/NOTICE.md) supplies the model, amplitude and Pauli lemmas, and the exclusion of four layers. The included sources have a CC BY 4.0 license and a [record of the one syntax change](Proof/NOTICE.md). The new schedules and parity certificates are in [A50.lean](A50.lean). The count obstruction is in [Bound](Bound) and the reduction to a finite problem is in [Finite](Finite).
+
+**AI use.** OpenAI Codex packaged the Lean project, developed and formalized the improvement to 36, wrote the paper and ran the checks. Claude assisted with an earlier README revision.
 
 ## Exact model
 
@@ -47,9 +54,9 @@ For each circuit, invert the CNOT sequence on a symbolic output string. The 12 i
 
 The independent [checker](check.py) reads both OpenQASM files, compares their gates with Lean, propagates a sparse amplitude dictionary and generates the target words using the cyclic parity recurrence. It also propagates the 12 input Z checks and verifies equality of the 4,096-element spans. Its independent checks are supplementary to the proofs.
 
-## Why at least 35 CNOTs are required
+## Why at least 36 CNOTs are required
 
-This argument uses only the fact that a nonidentity Pauli stabilizing the target has weight at least seven. It applies at any depth.
+First we use that every nonidentity Pauli stabilizing the target has weight at least seven. We then use the overlap of the weight-seven supports. Both arguments apply at any depth.
 
 ### Information across a cut
 
@@ -89,7 +96,13 @@ To see this, for *d = 3* the left sum vanishes and the right sum is three. For *
 
 Summing over the graph cancels the two positive-part sums in opposite directions. The total load is twice the total weight. Counting the three edge ends at each used vertex now gives *3W ≤ 2E*. Substitution gives *69 ≤ 6m − 138*, hence *m ≥ 35*. See [Core](Bound/Core.lean) and [Density](Bound/Density.lean).
 
-No failure of a circuit search is used in this lower bound.
+### From 35 to 36
+
+For a cut hiding seven terminals with only six crossing edges, the encoding has a collision. The two Pauli labels differ on exactly those seven wires. Their product is pure Z because the minimum nonzero X weight is eight. Every such support has the same twelve parity values, all one. Distinct supports have symmetric difference of weight at least eight and therefore intersect on at most three wires. See [Seven](Bound/Seven.lean).
+
+During suppression, put both removed vertices inside a selected set whenever either endpoint of the replacement edge is inside. This lifts the set back to the original graph, preserving the cut size, the number of covered terminals and unions. In the final cubic graph, two four-vertex sets that touch weight seven with cut size six must coincide if their intersection touches weight at least four. [Overlap](Bound/Overlap.lean) proves this implication. [Stars](Bound/Stars.lean) and [Paths](Bound/Paths.lean) use it to forbid the two configurations on page 6.
+
+These restrictions let us replace the preceding local estimate by inequality (5) on page 7. [Charge](Bound/Charge.lean) checks the integer transfers for every allowed choice of edge weights, gains and marks. Summation cancels the two directions of every transfer, leaving **11W ≤ 7E**. A 35-gate circuit would have *E = 36* and *W = 23*, requiring *253 ≤ 252*. Thus *m ≥ 36*. The proof uses no circuit search.
 
 ## Bounding the remaining search in Lean
 

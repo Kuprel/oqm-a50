@@ -1,37 +1,39 @@
 Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-✔ [1/8] Built Proof.Core (2.3s)
-✔ [2/11] Built Proof.Lemmas.Pauli (901ms)
-✔ [3/11] Built Proof.Lemmas.Counts (714ms)
-✔ [4/11] Built Proof.Lemmas.Signs (1.6s)
-✔ [5/11] Built Proof.Lemmas.Flow (2.5s)
-✔ [6/16] Built Proof.Lemmas.Eigen (3.2s)
-✔ [7/16] Built Proof.Lemmas.Block (1.0s)
-✔ [8/16] Built Finite.Local (7.9s)
-✔ [9/16] Built Proof.Lemmas.Barrier (2.7s)
-✔ [10/16] Built Finite.Blocks (1.1s)
-✔ [11/16] Built Proof.Lemmas.Exact (1.1s)
-✔ [12/20] Built Finite.Plan (1.4s)
-✔ [13/20] Built Proof.Lemmas.Code (10s)
-✔ [14/20] Built Bound.Basic (1.2s)
-✔ [15/20] Built Proof.Lemmas.Linear (2.4s)
-✔ [16/20] Built Proof.Lemmas.Lower (839ms)
-✔ [17/26] Built Proof.Lemmas.Affine (679ms)
-✔ [18/27] Built Bound.Signal (1.1s)
-✔ [19/27] Built Bound.Core (1.7s)
-✔ [20/27] Built Bound.Distance (1.0s)
-✔ [21/27] Built Bound.Labels (2.4s)
-✔ [22/29] Built Bound.Density (9.5s)
-✔ [23/29] Built Bound.Prune (1.4s)
-✔ [24/29] Built Bound.Reduce (1.9s)
-✔ [26/34] Built Bound.PruneData (3.1s)
-✔ [27/34] Built Bound.Contract (4.2s)
-✔ [28/34] Built Bound.Seven (1.7s)
-✔ [29/34] Built Bound.Network (1.5s)
-✔ [30/34] Built Bound.Overlap (1.7s)
-✔ [31/34] Built Bound.Lower (886ms)
-✔ [32/34] Built Bound.Stars (1.3s)
-✔ [33/34] Built A50 (4.5s)
-Build completed successfully (34 jobs).
+✔ [1/25] Built Proof.Core (3.3s)
+✔ [2/25] Built Bound.Basic (3.3s)
+✔ [3/25] Built Proof.Lemmas.Pauli (1.7s)
+✔ [4/31] Built Bound.Core (2.5s)
+✔ [5/32] Built Proof.Lemmas.Counts (1.5s)
+✔ [6/32] Built Proof.Lemmas.Signs (1.4s)
+✔ [8/36] Built Proof.Lemmas.Flow (2.7s)
+✔ [9/36] Built Proof.Lemmas.Eigen (2.8s)
+✔ [10/36] Built Bound.Density (8.7s)
+✔ [11/36] Built Proof.Lemmas.Block (5.2s)
+✔ [12/36] Built Bound.Reduce (5.7s)
+✔ [13/36] Built Proof.Lemmas.Barrier (2.8s)
+✔ [14/36] Built Finite.Local (14s)
+✔ [15/36] Built Bound.Contract (3.3s)
+✔ [16/36] Built Proof.Lemmas.Exact (1.6s)
+✔ [17/36] Built Finite.Blocks (2.1s)
+✔ [18/36] Built Finite.Plan (4.8s)
+✔ [19/36] Built Proof.Lemmas.Code (15s)
+✔ [20/36] Built Proof.Lemmas.Linear (5.2s)
+✔ [21/36] Built Proof.Lemmas.Affine (3.1s)
+✔ [22/36] Built Proof.Lemmas.Lower (3.2s)
+✔ [23/36] Built Bound.Prune (1.6s)
+✔ [24/36] Built Bound.Signal (1.7s)
+✔ [25/36] Built Bound.Labels (3.0s)
+✔ [26/36] Built Bound.PruneData (4.2s)
+✔ [27/36] Built Bound.Distance (1.5s)
+✔ [28/36] Built Bound.Network (1.6s)
+✔ [29/36] Built Bound.Seven (1.6s)
+✔ [30/36] Built Bound.Overlap (3.0s)
+✔ [31/36] Built Bound.Stars (1.5s)
+✔ [32/36] Built Bound.Paths (3.4s)
+✔ [33/36] Built Bound.Charge (5.3s)
+✔ [34/36] Built Bound.Lower (2.4s)
+✔ [35/36] Built A50 (5.0s)
+Build completed successfully (36 jobs).
 def Golay.parity : Golay.Bits → Fin 12 → Bool :=
 fun w j => List.foldl (fun a k => a ^^ if h : ↑j + k < 23 then w ⟨↑j + k, h⟩ else false) false [0, 2, 4, 5, 6, 10, 11]
 def Golay.dual : Golay.Bits → Prop :=
@@ -86,10 +88,45 @@ A50.below_five {d b : Nat} (hd : d < 5) : ¬A50.Achievable d b
  [(11, 2), (5, 16), (12, 18), (6, 19), (17, 22)]]
 [1116327, 1115346, 277580, 2298408, 5440548, 4331548, 2761536, 345192, 2262114, 1380768, 3351624, 3737696]
 A50.count_lower (c : Golay.Circuit) (v : ∀ (l : Golay.Layer), l ∈ c.layers → l.valid)
-  (e : Golay.exactRay (Golay.output c)) : 35 ≤ A50.countCX c
+  (e : Golay.exactRay (Golay.output c)) : 36 ≤ A50.countCX c
 A50.bounds (d : Nat) :
   (d < 5 → ∀ (b : Nat), ¬A50.Achievable d b) ∧
-    (5 ≤ d → A50.Achievable d (if d = 5 then 44 else 43)) ∧ ∀ (b : Nat), A50.Achievable d b → 35 ≤ b
+    (5 ≤ d → A50.Achievable d (if d = 5 then 44 else 43)) ∧ ∀ (b : Nat), A50.Achievable d b → 36 ≤ b
+Bound.seven_cut {ψ : Golay.Wave} {F : Bound.Family} (h : Bound.Strong ψ F) (r : Golay.exactRay ψ) {s : Golay.Bits}
+  {z : Nat} (e : Bound.Enc F s z) (b : Golay.bw s = 7) (small : z ≤ 6) : Golay.ConstCheck s true ∧ 6 ≤ z
+Bound.force_common {g : Bound.Net} (c : Bound.Core g) (r : Bound.Rigid g []) {l u : List Bound.V} (nd : l.Nodup)
+  (sz : l.length = 4) (a : Bound.touch g (Bound.sel l) = 7) (b : Bound.touch g (Bound.sel u) = 7)
+  (d : Bound.cut g (Bound.sel l) = 6) (e : Bound.cut g (Bound.sel u) = 6)
+  (h : 4 ≤ Bound.touch g (Bound.cap (Bound.sel l) (Bound.sel u))) : l ⊆ u
+Bound.limit_one {g : Bound.Net} {x : Bound.V} {a b z : Bound.Port} (c : Bound.Core g) (r : Bound.Rigid g [])
+  (h : (Bound.ports g x).Perm [a, b, z]) (d : Bound.load g x = 1) (ag : Bound.gain g a = 2) (bg : Bound.gain g b = 2)
+  (zg : Bound.gain g z = 2) (ha : Bound.High g x a) : False
+Bound.limit_two {g : Bound.Net} {x : Bound.V} {a b z : Bound.Port} (c : Bound.Core g) (r : Bound.Rigid g [])
+  (h : (Bound.ports g x).Perm [a, b, z]) (d : Bound.load g x = 2) (ag : Bound.gain g a = 2) (bg : Bound.gain g b = 1)
+  (zg : Bound.gain g z = 1) (low : b.snd < 2) (lowz : z.snd < 2) (hb : Bound.High g x b) (hz : Bound.High g x z) : False
+def Bound.transfer : Nat → Nat → Nat → Bool → Bool → Nat :=
+fun w d f h k =>
+  if w = 0 then
+    if d = 3 then 8 else if d = 2 ∧ f ≤ 1 then if h = true then if f = 1 ∧ k = true then 4 else 5 else 3 else 0
+  else
+    if w = 1 then if d = 3 then 4 else if d = 2 ∧ f ≤ 2 then h.toNat else if d = 1 ∧ f = 2 then (!k).toNat else 0 else 0
+Bound.sharp_density {g : Bound.Net} (c : Bound.Core g) (r : Bound.Rigid g []) : 11 * Bound.mass g ≤ 7 * List.length g
+Bound.sharp_compress {g : Bound.Net} {L : List Bound.V} (c : Bound.Frame g L) (r : Bound.Rigid g L) :
+  11 * (Bound.mass g + L.length) + 14 * L.length ≤ 7 * List.length g
+'Bound.table' does not depend on any axioms
+'Bound.seven_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.same_seven' depends on axioms: [propext, Quot.sound]
+'Bound.liftRigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.force_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.tight_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.limit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.limit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.local_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.sharp_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.sharp_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A50.Five.widths' depends on axioms: [propext]
+'A50.Six.widths' depends on axioms: [propext]
 'Bound.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bound.terminal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A50.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -164,7 +201,7 @@ A50.auxiliary_limit {s : List Golay.Wire} {gs : List (List Golay.Pair)} (nd : s.
 'Labels.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Labels.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A50.auxiliary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 30 axiom checks.
+Passed 44 axiom checks.
 replaying A50
 replaying Finite.Blocks
 replaying Finite.Local
@@ -174,6 +211,7 @@ replaying Bound.Density
 replaying Bound.PruneData
 replaying Bound.Distance
 replaying Bound.Network
+replaying Bound.Paths
 replaying Bound.Lower
 replaying Bound.Basic
 replaying Bound.Reduce
@@ -183,6 +221,7 @@ replaying Bound.Seven
 replaying Bound.Contract
 replaying Bound.Stars
 replaying Bound.Prune
+replaying Bound.Charge
 replaying Bound.Signal
 replaying Proof.Lemmas.Barrier
 replaying Proof.Lemmas.Pauli
@@ -198,13 +237,18 @@ replaying Proof.Lemmas.Linear
 replaying Proof.Lemmas.Signs
 replaying Proof.Core
 Kernel replay passed for all project modules.
+Distances 7 and 8. All 253 weight-seven supports pass the syndrome and overlap tests.
 golay_44cx_d5.qasm matches A50.Five on wires 0 through 22.
 11 H, 44 CNOTs, 5 layers of widths [11, 11, 9, 6, 7].
 Exactly 2048 equal positive amplitudes on the cyclic dual.
 Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
 The propagated Z checks generate all 4096 words of the cyclic code.
+Five yields all 12 printed masks. Checked all 44 deletion positions.
 golay_43cx_d6.qasm matches A50.Six on wires 0 through 22.
 11 H, 43 CNOTs, 6 layers of widths [10, 10, 6, 7, 5, 5].
 Exactly 2048 equal positive amplitudes on the cyclic dual.
 Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
 The propagated Z checks generate all 4096 words of the cyclic code.
+Six yields all 12 printed masks. Checked all 43 deletion positions.
+Inequality (4) passed. Inequality (5) passed for 2,545 tuples with counts by load {0: 432, 1: 819, 2: 846, 3: 448}.
+Lean checked 64 manuscript references, the main statements, both schedules, the masks and all 192 transfer entries.
