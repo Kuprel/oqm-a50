@@ -7,6 +7,7 @@ import re
 import subprocess
 
 from check import CASES, G, N, ROOT, cyclic_dual, lean_data, require, span, verify
+from lower37 import short
 
 
 def numbers(s):
@@ -134,6 +135,22 @@ def local_checks():
           f"with counts by load {dict(counts)}.")
 
 
+def price_rows():
+    first, second, third = short.PRICES
+    return first[:23], first[23:], second, third
+
+
+def check_extension(tex):
+    rows = re.findall(r"\\prices\{([\d, ]+)\}", tex)
+    require(tuple(tuple(numbers(row)) for row in rows) == price_rows(), "printed price table")
+    for claim in (r"37\le g(5)\le44", r"37\le g(D)\le43", "28,418 triples",
+                  "205 nondecreasing degree sequences", "43 cases", "In 42 cases",
+                  "every circuit needs at least 37 CNOTs"):
+        require(claim in tex, f"missing manuscript claim: {claim}")
+    short.check_charge()
+    short.graph_checks()
+
+
 def lean_checks(tex, masks):
     # Check the references, then typecheck the key claims with explicit types.
     names = sorted(set(re.findall(r"\\lean\{([\w.]+)\}", tex)))
@@ -160,13 +177,16 @@ def lean_checks(tex, masks):
     for w, d, f, h, k in product(range(3), range(4), range(4), range(2), range(2)):
         bits = f"{str(bool(h)).lower()} {str(bool(k)).lower()}"
         lines.append(f"example : Bound.transfer {w} {d} {f} {bits} = {transfer(w,d,f,h,k)} := rfl")
+    for (w, profile), price in short.price_table().items():
+        arm = ", ".join(map(str, (w, *profile[1:])))
+        lines.append(f"example : Bound.Short.price ⟨{arm}⟩ = {price} := by decide +kernel")
     proc = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, text=True,
                           input="\n".join(lines) + "\n", stdout=subprocess.PIPE)
     if proc.returncode:
         print(proc.stdout)
         proc.check_returncode()
     print(f"Lean checked {len(names)} manuscript references, the main statements, "
-          "both schedules, the masks and all 192 transfer entries.")
+          "both schedules, the masks, all 192 transfer entries and all 64 prices.")
 
 
 if __name__ == "__main__":
@@ -180,5 +200,6 @@ if __name__ == "__main__":
         verify(*case)
         schedule_checks(case[0], printed, words)
     local_checks()
+    check_extension(source)
     if args.lean:
         lean_checks(source, printed)

@@ -17,7 +17,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfgen import canvas
 
 from check import lean_data, require
-from check_paper import reduce_rows
+from check_paper import price_rows, reduce_rows
 
 
 def page_marks(index, section, count):
@@ -45,7 +45,14 @@ def validate_pdf(pdf):
         return "".join(text.split())
 
     first, construction, count = [compact(pdf.pages[i].extract_text()) for i in (0, 1, 6)]
-    require("g(D)=∞(D<5),36≤g(5)≤44,36≤g(D)≤43(D≥6)." in first, "printed bounds")
+    require("g(D)=∞(D<5),37≤g(5)≤44,37≤g(D)≤43(D≥6)." in first, "printed bounds")
+    groups, last = [compact(pdf.pages[i].extract_text()) for i in (9, 10)]
+    for row in price_rows():
+        require(",".join(map(str, row)) in groups, "printed price table")
+    require("28,418triples" in groups, "printed triple count")
+    for claim in ("205nondecreasing", "43cases", "In42cases",
+                  "everycircuitneedsatleast37CNOTs."):
+        require(claim in last, f"printed conclusion: {claim}")
     hs, layers = lean_data("Five")
     rows = ["H" + ",".join(map(str, hs)) + str(len(hs))]
     for i, layer in enumerate(layers, 1):
@@ -68,14 +75,15 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare a fresh PDF with the tracked one")
     args = parser.parse_args()
-    epoch = int(datetime(2026, 12, 18, tzinfo=timezone.utc).timestamp())
+    epoch = int(datetime(2026, 12, 19, tzinfo=timezone.utc).timestamp())
     with TemporaryDirectory() as work:
         subprocess.run(["tectonic", "A50.tex", "--outdir", work], check=True,
                        env=dict(os.environ, SOURCE_DATE_EPOCH=str(epoch)))
         pdf = PdfReader(BytesIO((Path(work) / "A50.pdf").read_bytes()))
     sections = [
         "Results and model", "Construction and certificate", "Pauli labels and cuts",
-        "Leaf suppression", "The distance bound", "Seven-terminal cuts", "The count bound",
+        "Leaf suppression", "The distance bound", "Seven-terminal cuts", "The bound of 36",
+        "Individual omissions", "Vertex multiplicities", "The ten groups", "Excluding 36 gates",
         "Open questions", "Verification and references",
     ]
     writer = PdfWriter()
@@ -102,7 +110,7 @@ def main():
             if (left.extract_text() != right.extract_text() or left.mediabox != right.mediabox
                     or left.get_contents().get_data() != right.get_contents().get_data()):
                 raise SystemExit(f"Typeset text or drawing commands changed on page {i}")
-        print(f"Checked {len(reference.pages)} pages against A50.tex, including the circuit and transfer tables.")
+        print(f"Checked {len(reference.pages)} pages against A50.tex, including the circuit, transfer and price tables.")
     else:
         out.write_bytes(data.getvalue())
         print(f"Wrote {len(sections)} pages to {out}.")

@@ -1,39 +1,53 @@
 Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-✔ [1/25] Built Proof.Core (3.3s)
-✔ [2/25] Built Bound.Basic (3.3s)
-✔ [3/25] Built Proof.Lemmas.Pauli (1.7s)
-✔ [4/31] Built Bound.Core (2.5s)
-✔ [5/32] Built Proof.Lemmas.Counts (1.5s)
-✔ [6/32] Built Proof.Lemmas.Signs (1.4s)
-✔ [8/36] Built Proof.Lemmas.Flow (2.7s)
-✔ [9/36] Built Proof.Lemmas.Eigen (2.8s)
-✔ [10/36] Built Bound.Density (8.7s)
-✔ [11/36] Built Proof.Lemmas.Block (5.2s)
-✔ [12/36] Built Bound.Reduce (5.7s)
-✔ [13/36] Built Proof.Lemmas.Barrier (2.8s)
-✔ [14/36] Built Finite.Local (14s)
-✔ [15/36] Built Bound.Contract (3.3s)
-✔ [16/36] Built Proof.Lemmas.Exact (1.6s)
-✔ [17/36] Built Finite.Blocks (2.1s)
-✔ [18/36] Built Finite.Plan (4.8s)
-✔ [19/36] Built Proof.Lemmas.Code (15s)
-✔ [20/36] Built Proof.Lemmas.Linear (5.2s)
-✔ [21/36] Built Proof.Lemmas.Affine (3.1s)
-✔ [22/36] Built Proof.Lemmas.Lower (3.2s)
-✔ [23/36] Built Bound.Prune (1.6s)
-✔ [24/36] Built Bound.Signal (1.7s)
-✔ [25/36] Built Bound.Labels (3.0s)
-✔ [26/36] Built Bound.PruneData (4.2s)
-✔ [27/36] Built Bound.Distance (1.5s)
-✔ [28/36] Built Bound.Network (1.6s)
-✔ [29/36] Built Bound.Seven (1.6s)
-✔ [30/36] Built Bound.Overlap (3.0s)
-✔ [31/36] Built Bound.Stars (1.5s)
-✔ [32/36] Built Bound.Paths (3.4s)
-✔ [33/36] Built Bound.Charge (5.3s)
-✔ [34/36] Built Bound.Lower (2.4s)
-✔ [35/36] Built A50 (5.0s)
-Build completed successfully (36 jobs).
+ℹ [26/58] Replayed lower37.Cuts
+info: lower37/Cuts.lean:153:0: 'Bound.Short.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Cuts.lean:154:0: 'Bound.Short.forced_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Cuts.lean:155:0: 'Bound.Short.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Cuts.lean:156:0: 'Bound.Short.keep_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [33/58] Replayed lower37.Route
+info: lower37/Route.lean:192:0: 'Bound.Short.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [34/58] Replayed lower37.Omit
+info: lower37/Omit.lean:166:0: 'Bound.Short.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [35/58] Replayed lower37.Localized
+info: lower37/Localized.lean:169:0: 'Bound.Localized.inside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Localized.lean:170:0: 'Bound.Localized.inside_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Localized.lean:171:0: 'Bound.Localized.tight_five' does not depend on any axioms
+ℹ [36/58] Replayed lower37.Small
+info: lower37/Small.lean:224:0: 'Bound.Short.small_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [37/58] Replayed lower37.Layers
+info: lower37/Layers.lean:226:0: 'Bound.Short.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lower37/Layers.lean:227:0: 'Bound.Short.send_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [38/58] Replayed lower37.ChargeTable
+info: lower37/ChargeTable.lean:223:0: 'Bound.Short.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [39/58] Replayed lower37.Prices
+info: lower37/Prices.lean:13:0: 'Bound.Short.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [40/58] Replayed lower37.Apply
+info: lower37/Apply.lean:95:0: 'Bound.Short.incoming_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [41/58] Replayed lower37.Density
+info: lower37/Density.lean:83:0: 'Bound.Short.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [42/58] Replayed lower37.Expand
+info: lower37/Expand.lean:127:0: 'Bound.Short.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [43/58] Replayed lower37.Unit
+info: lower37/Unit.lean:83:0: 'Bound.Short.circuit_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [44/58] Replayed lower37.Blocks
+info: lower37/Blocks.lean:202:0: 'Bound.Short.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [45/58] Replayed lower37.Check
+info: lower37/Check.lean:237:0: 'Bound.Check.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [46/58] Replayed lower37.Link
+info: lower37/Link.lean:109:0: 'Bound.Short.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [48/58] Replayed lower37.Order
+info: lower37/Order.lean:88:0: 'Bound.Short.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [49/58] Replayed lower37.Board
+info: lower37/Board.lean:99:0: 'Bound.Short.create' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [50/58] Replayed lower37.Coordinates
+info: lower37/Coordinates.lean:121:0: 'Bound.Short.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [51/58] Replayed lower37.Model
+info: lower37/Model.lean:133:0: 'Bound.Short.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [52/58] Replayed lower37.Certificate
+info: lower37/Certificate.lean:913:0: 'Bound.Check.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [53/58] Replayed lower37.Lower
+info: lower37/Lower.lean:19:0: 'Bound.lower37' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (58 jobs).
 def Golay.parity : Golay.Bits → Fin 12 → Bool :=
 fun w j => List.foldl (fun a k => a ^^ if h : ↑j + k < 23 then w ⟨↑j + k, h⟩ else false) false [0, 2, 4, 5, 6, 10, 11]
 def Golay.dual : Golay.Bits → Prop :=
@@ -87,11 +101,27 @@ A50.below_five {d b : Nat} (hd : d < 5) : ¬A50.Achievable d b
  [(2, 0), (10, 6), (3, 12), (21, 17), (16, 20)],
  [(11, 2), (5, 16), (12, 18), (6, 19), (17, 22)]]
 [1116327, 1115346, 277580, 2298408, 5440548, 4331548, 2761536, 345192, 2262114, 1380768, 3351624, 3737696]
+Bound.lower37 (c : Golay.Circuit) (v : ∀ (l : Golay.Layer), l ∈ c.layers → l.valid)
+  (e : Golay.exactRay (Golay.output c)) : 37 ≤ (List.map (fun l => l.gates.length) c.layers).sum
+Bound.Short.circuit_unit (c : Golay.Circuit) (v : ∀ (l : Golay.Layer), l ∈ c.layers → l.valid)
+  (e : Golay.exactRay (Golay.output c)) (fewGates : (List.map (fun l => l.gates.length) c.layers).sum ≤ 36) :
+  ∃ g l, Bound.Short.UnitGraph g l
+Bound.Short.model {g : Bound.Net} {l : Bound.Short.Block} {u p : Bound.Short.Slots} {ex : Nat → Nat}
+  {x : Bound.Check.Values} (B : Bound.Short.Board g l u p ex) (C : Bound.Short.Coordinates g u p ex x) :
+  Bound.Check.Model x
+Bound.Check.impossible (x : Bound.Check.Values) (h : Bound.Check.Model x) : False
+'Bound.Short.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Short.small_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Short.circuit_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Short.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Check.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.Check.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.lower37' depends on axioms: [propext, Classical.choice, Quot.sound]
 A50.count_lower (c : Golay.Circuit) (v : ∀ (l : Golay.Layer), l ∈ c.layers → l.valid)
-  (e : Golay.exactRay (Golay.output c)) : 36 ≤ A50.countCX c
+  (e : Golay.exactRay (Golay.output c)) : 37 ≤ A50.countCX c
 A50.bounds (d : Nat) :
   (d < 5 → ∀ (b : Nat), ¬A50.Achievable d b) ∧
-    (5 ≤ d → A50.Achievable d (if d = 5 then 44 else 43)) ∧ ∀ (b : Nat), A50.Achievable d b → 36 ≤ b
+    (5 ≤ d → A50.Achievable d (if d = 5 then 44 else 43)) ∧ ∀ (b : Nat), A50.Achievable d b → 37 ≤ b
 Bound.seven_cut {ψ : Golay.Wave} {F : Bound.Family} (h : Bound.Strong ψ F) (r : Golay.exactRay ψ) {s : Golay.Bits}
   {z : Nat} (e : Bound.Enc F s z) (b : Golay.bw s = 7) (small : z ≤ 6) : Golay.ConstCheck s true ∧ 6 ≤ z
 Bound.force_common {g : Bound.Net} (c : Bound.Core g) (r : Bound.Rigid g []) {l u : List Bound.V} (nd : l.Nodup)
@@ -201,8 +231,30 @@ A50.auxiliary_limit {s : List Golay.Wire} {gs : List (List Golay.Pair)} (nd : s.
 'Labels.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Labels.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A50.auxiliary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 44 axiom checks.
+Passed 51 axiom checks.
 replaying A50
+replaying lower37.Board
+replaying lower37.Model
+replaying lower37.Density
+replaying lower37.Localized
+replaying lower37.Layers
+replaying lower37.Expand
+replaying lower37.Apply
+replaying lower37.Unit
+replaying lower37.Blocks
+replaying lower37.Order
+replaying lower37.Certificate
+replaying lower37.Link
+replaying lower37.Lower
+replaying lower37.Prices
+replaying lower37.Small
+replaying lower37.Offers
+replaying lower37.Check
+replaying lower37.Route
+replaying lower37.Coordinates
+replaying lower37.Cuts
+replaying lower37.ChargeTable
+replaying lower37.Omit
 replaying Finite.Blocks
 replaying Finite.Local
 replaying Finite.Plan
@@ -251,4 +303,8 @@ Weight distribution {0: 1, 8: 506, 12: 1288, 16: 253}
 The propagated Z checks generate all 4096 words of the cyclic code.
 Six yields all 12 printed masks. Checked all 43 deletion positions.
 Inequality (4) passed. Inequality (5) passed for 2,545 tuples with counts by load {0: 432, 1: 819, 2: 846, 3: 448}.
-Lean checked 64 manuscript references, the main statements, both schedules, the masks and all 192 transfer entries.
+64 arm records, 28,418 admissible unordered triples checked.
+Remaining degrees (3, 4, 4, 5, 5, 5, 5, 5, 5, 5). Rows, columns and extra vertex ([1, 2, 3, 4, 5], (6, 7, 8, 9), 0).
+205 degree sequences, 43 graphs, 42 excluded by one-leaf cuts.
+1 remaining case excluded by two-leaf cuts.
+Lean checked 90 manuscript references, the main statements, both schedules, the masks, all 192 transfer entries and all 64 prices.

@@ -2,21 +2,24 @@
 
 [Paper (PDF)](output/pdf/A50.pdf) · [LaTeX source](A50.tex) · [Guide to the Lean proof](PROOF.md) · [Verification log](output/verification.txt)
 
-**Five layers suffice with 44 CNOTs. Every preparation needs at least 36 CNOTs, even with unlimited depth.** These are partial results for [Open Quantum Problems A50](https://openquantumproblems.com/p/A50). Write $g(D)$ for the minimum CNOT count at depth **at most** $D$. There are 23 wires, arbitrary connectivity, disjoint pairs within each layer and free single-qubit Cliffords before, between and after layers. Preparation is exact up to global phase.
+**Five layers suffice with 44 CNOTs. Lean verifies a [lower bound of 37 CNOTs](lower37/Lower.lean) at any depth.** These are partial results for [Open Quantum Problems A50](https://openquantumproblems.com/p/A50). Write $g(D)$ for the minimum CNOT count at depth **at most** $D$. There are 23 wires, arbitrary connectivity, disjoint pairs within each layer and free single-qubit Cliffords before, between and after layers. Preparation is exact up to global phase.
+
+The [paper](output/pdf/A50.pdf) proves both bounds. The proof of 37 starts with a circuit, reduces it to a graph on ten groups and excludes every possible graph. See the [short mathematical argument](lower37/SHORT.md) and [Lean theorem](lower37/Lower.lean#L10). Run `./verify.sh` to check the complete project or `./verify37.sh` for the lower bound alone.
 
 | Allowed CNOT layers | Bound on the minimum count | Verified circuit |
 |---|---|---|
 | At most 4 | Impossible by [Anson Ye](https://github.com/jpbruneton/open_quantum_problems/issues/140) | |
-| 5 | $36 \le g(5) \le 44$ | [Drawing](output/golay_44cx_d5.svg) · [OpenQASM](circuits/golay_44cx_d5.qasm) |
-| 6 or more | $36 \le g(D) \le 43$ | [Drawing](output/golay_43cx_d6.svg) · [OpenQASM](circuits/golay_43cx_d6.qasm) |
+| 5 | $37 \le g(5) \le 44$ | [Drawing](output/golay_44cx_d5.svg) · [OpenQASM](circuits/golay_44cx_d5.qasm) |
+| 6 or more | $37 \le g(D) \le 43$ | [Drawing](output/golay_43cx_d6.svg) · [OpenQASM](circuits/golay_43cx_d6.qasm) |
 
 ## What changes for A50
 
 * **One fewer gate at the optimal depth.** The catalogue lists [Tolga Mert Gülebay’s circuits](https://github.com/jpbruneton/open_quantum_problems/issues/100) with 45 CNOTs in five layers and 43 in six. Our five-layer schedule uses widths 11, 11, 9, 6 and 7. It prepares the exact target in the original cyclic order. Our six-layer circuit matches the earlier count.
-* **A lower bound for the full circuit model.** Gülebay’s [bound of 32](https://doi.org/10.5281/zenodo.24938991) assumes Hadamards followed by CNOTs. The proof here allows arbitrary changes of local Clifford basis throughout. The minimum stabilizer weight gives 35. The overlap of weight-seven Golay supports rules out 35 as well. Pages 3–7 give the proof, including the entire finite inequality used in the last step.
+* **A lower bound for the full circuit model.** Gülebay’s [bound of 32](https://doi.org/10.5281/zenodo.24938991) assumes Hadamards followed by CNOTs. The proof here allows arbitrary changes of local Clifford basis throughout. The minimum stabilizer weight gives 35. The overlap of weight-seven Golay supports rules out 35 as well. Pages 3–7 give this intermediate bound of 36.
+* **Excluding 36 gates.** On pages 8–11 the [proof](lower37/SHORT.md) bounds how many small vertices can occur when edges carrying no output are contracted. It reduces the obstruction to 43 cases on ten vertices. One cut inequality rules them all out, using two tree leaves at once in the last case. The [earlier proof](lower37/README.md) checks 167,930 graphs on 26 vertices.
 * **The exact optimum remains open.** A 43-CNOT circuit in five layers or a 42-CNOT circuit at any depth would improve an upper bound. The theorem `A50.records_iff` shows that excluding both possibilities would determine the full curve. Neither exclusion is assumed or proved.
 
-The comparison is with the A50 catalogue on 18 December 2026. The [paper](output/pdf/A50.pdf) gives the references and distinguishes the circuit models.
+The comparison is with the A50 catalogue on 19 December 2026. The [paper](output/pdf/A50.pdf) gives the references and distinguishes the circuit models.
 
 ## Verification
 
@@ -24,15 +27,18 @@ Run the checks from the project root.
 
 | Command | What it checks |
 |---|---|
-| `python3 check_paper.py` | Python standard library only. Compare the printed five-layer schedule with Lean and OpenQASM, simulate both circuits exactly, check the parity masks, code distances and overlaps, all single-omission obstructions, and inequalities (4) and (5). |
-| `./verify.sh` | Build with Lean 4.33.0 and Lake, audit the axioms, replay all library modules with `leanchecker`, then run the Python checks with Lean typechecking of the manuscript references, main statements, schedules, masks and transfer table. |
+| `python3 check_paper.py` | Python standard library only. Compare the printed five-layer schedule with Lean and OpenQASM, simulate both circuits exactly, check the parity masks, code distances and overlaps, all single-omission obstructions, inequalities (4), (5) and (10), and all 43 graph cases. |
+| `./verify.sh` | Build with Lean 4.33.0 and Lake, audit the axioms, replay all library modules with `leanchecker`, then run the Python checks with Lean typechecking of the manuscript references, main statements, schedules, masks, transfers and prices. |
+| `./verify37.sh` | Build the [37-CNOT theorem](lower37/Lower.lean), check its type and axioms, and replay every new module with `leanchecker`. See the [saved log](output/short37.txt). |
+| `python3 -B lower37/short.py` | Independently check the local inequality and 43 graph cases using the Python standard library. The [certificate generator](lower37/certificate.py) is optional. |
+| `python3 lower37/run.py` | Reproduce the earlier 26-vertex proof using Lean and a C++17 compiler. |
 | `uv run render.py --check` | Rebuild with Tectonic and compare page text and drawing commands with the supplied PDF. To regenerate the PDF use `uv run render.py`. |
 
 The Lean project uses the standard library and has no Mathlib dependency. The [saved log](output/verification.txt) prints the model, theorem statements, axiom reports and circuits. Run `python3 draw.py` to regenerate the circuit drawings and verify their coordinates.
 
-[Anson Ye’s proof](Proof/NOTICE.md) supplies the model, amplitude and Pauli lemmas, and the exclusion of four layers. The included sources have a CC BY 4.0 license and a [record of the one syntax change](Proof/NOTICE.md). The new schedules and parity certificates are in [A50.lean](A50.lean). The count obstruction is in [Bound](Bound) and the reduction to a finite problem is in [Finite](Finite).
+[Anson Ye’s proof](Proof/NOTICE.md) supplies the model, amplitude and Pauli lemmas, and the exclusion of four layers. The included sources have a CC BY 4.0 license and a [record of the one syntax change](Proof/NOTICE.md). The new schedules and parity certificates are in [A50.lean](A50.lean). The count proof is in [Bound](Bound) and [lower37](lower37/SHORT.md). [Finite](Finite) reduces the remaining questions to finite searches.
 
-**AI use.** OpenAI Codex packaged the Lean project, developed and formalized the improvement to 36, wrote the paper and ran the checks. Claude assisted with an earlier README revision.
+**AI use.** OpenAI Codex packaged the Lean project, developed and formalized the lower bound of 37, wrote the paper and ran the checks. Claude assisted with an earlier README revision.
 
 ## Exact model
 
@@ -54,7 +60,7 @@ For each circuit, invert the CNOT sequence on a symbolic output string. The 12 i
 
 The independent [checker](check.py) reads both OpenQASM files, compares their gates with Lean, propagates a sparse amplitude dictionary and generates the target words using the cyclic parity recurrence. It also propagates the 12 input Z checks and verifies equality of the 4,096-element spans. Its independent checks are supplementary to the proofs.
 
-## Why at least 36 CNOTs are required
+## Why every circuit needs at least 37 CNOTs
 
 First we use that every nonidentity Pauli stabilizing the target has weight at least seven. We then use the overlap of the weight-seven supports. Both arguments apply at any depth.
 
@@ -103,6 +109,10 @@ For a cut hiding seven terminals with only six crossing edges, the encoding has 
 During suppression, put both removed vertices inside a selected set whenever either endpoint of the replacement edge is inside. This lifts the set back to the original graph, preserving the cut size, the number of covered terminals and unions. In the final cubic graph, two four-vertex sets that touch weight seven with cut size six must coincide if their intersection touches weight at least four. [Overlap](Bound/Overlap.lean) proves this implication. [Stars](Bound/Stars.lean) and [Paths](Bound/Paths.lean) use it to forbid the two configurations on page 6.
 
 These restrictions let us replace the preceding local estimate by inequality (5) on page 7. [Charge](Bound/Charge.lean) checks the integer transfers for every allowed choice of edge weights, gains and marks. Summation cancels the two directions of every transfer, leaving **11W ≤ 7E**. A 35-gate circuit would have *E = 36* and *W = 23*, requiring *253 ≤ 252*. Thus *m ≥ 36*. The proof uses no circuit search.
+
+### From 36 to 37
+
+The [argument on pages 8–11](lower37/SHORT.md) keeps the weights of crossing edges in the transfer estimate and tracks which selected outputs can be omitted individually. A second charge calculation bounds the number of small groups after contraction. The [Lean checker](lower37/Check.lean) proves that the [branching certificate](lower37/Certificate.lean) excludes every graph allowed by the [circuit reduction](lower37/Model.lean). Both the reduction and the computation are part of the proof of [`Bound.lower37`](lower37/Lower.lean).
 
 ## Bounding the remaining search in Lean
 

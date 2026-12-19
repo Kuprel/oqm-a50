@@ -3,7 +3,10 @@
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
 
-from run import code_checks, require
+if __package__:
+    from .run import code_checks, require
+else:
+    from run import code_checks, require
 
 V = range(10)
 
@@ -23,7 +26,7 @@ def combine(p, q):
     return tuple(max(p[i] + q[j - i] for i in range(j + 1)) for j in range(6))
 
 
-def check_charge():
+def price_table():
     prices = {}
     for w in range(3):
         profiles = [
@@ -34,6 +37,15 @@ def check_charge():
         require(len(profiles) == len(PRICES[w]), "incomplete price list")
         for p, value in zip(profiles, PRICES[w]):
             prices[w, p] = value
+    return prices
+
+
+def check_charge():
+    prices = price_table()
+    for (w, p), value in prices.items():
+        for (v, q), upper in prices.items():
+            if w == v and all(a <= b for a, b in zip(p, q)):
+                require(value <= upper, "nonmonotone price")
     count = 0
     for arms in combinations_with_replacement(prices, 3):
         w, p = zip(*arms)
@@ -49,6 +61,7 @@ def check_charge():
             rhs += prices[w[i], out]
         require(lhs <= rhs, f"Invalid inequality for {arms}")
         count += 1
+    require((len(prices), count) == (64, 28418), "unexpected record or triple count")
     print(f"{len(prices)} arm records, {count:,} admissible unordered triples checked.")
 
 
@@ -188,9 +201,7 @@ def shared_columns(g):
     return None
 
 
-def main():
-    code_checks()
-    check_charge()
+def graph_checks():
     seqs = count = excluded = 0
     for d in sequences():
         seqs += 1
@@ -203,6 +214,7 @@ def main():
             witness = shared_columns(g)
             require(witness is not None, f"Unresolved graph {g}")
             print(f"Remaining degrees {d}. Rows, columns and extra vertex {witness}.")
+    require((seqs, count, excluded) == (205, 43, 42), "unexpected graph counts")
     print(
         f"{seqs} degree sequences, {count} graphs, {excluded} excluded by one-leaf cuts."
     )
@@ -210,4 +222,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    code_checks()
+    check_charge()
+    graph_checks()

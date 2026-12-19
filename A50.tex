@@ -7,7 +7,7 @@
 \definecolor{slate}{HTML}{405A68}
 \definecolor{rulegrey}{HTML}{A5BFBC}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdfauthor={Brett Kuprel},pdftitle={The Golay logical zero - 44 CNOTs in five layers and a lower bound of 36}}
+  pdfauthor={Brett Kuprel},pdftitle={The Golay logical zero - 44 CNOTs in five layers and a lower bound of 37}}
 \pagestyle{empty}
 \linespread{1.075}
 \setlength{\parindent}{0pt}
@@ -23,11 +23,12 @@
 \newcommand{\gate}[2]{#1{\to}#2\hspace{.65em}}
 \newcommand{\pluswires}[1]{\lead{H} & $ #1 $ & 11 \\}
 \newcommand{\layer}[3]{\lead{#1} & $ #3 $ & #2 \\}
+\newcommand{\prices}[1]{\texttt{#1}}
 \newcommand{\maskrow}[1]{\texttt{#1}}
 \newcommand{\wt}{\operatorname{wt}}
 \newcommand{\F}{\mathbb F_2}
 \newcommand{\target}{\lvert 0_L\rangle}
-\newcommand{\src}[2]{\href{https://github.com/Kuprel/oqm-a50/blob/a601317f19a8b915bb5d8ea55e81c6a948ff88ea/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/Kuprel/oqm-a50/blob/b2be194a41f0eedb3c3874aa8b818e98ee3d2264/#1}{#2}}
 \begin{document}
 \color{ink}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
@@ -35,11 +36,11 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{3pt}
 \titleline{Preparing the Golay logical zero}
-{\sffamily\bfseries\fontsize{14.5}{18}\selectfont 44 CNOTs in five layers and a lower bound of 36 at any depth\par}
+{\sffamily\bfseries\fontsize{14.5}{18}\selectfont 44 CNOTs in five layers and a lower bound of 37 at any depth\par}
 {\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
-\href{https://openquantumproblems.com/p/A50}{Open Quantum Problems A50}\quad$\cdot$\quad 18 December 2026\par}
+\href{https://openquantumproblems.com/p/A50}{Open Quantum Problems A50}\quad$\cdot$\quad 19 December 2026\par}
 
-Can five layers suffice with at most 44 CNOTs? Yes. We give the complete circuit and prove that it prepares the logical zero of the $[[23,1,7]]$ quantum Golay code in the prescribed wire order. We also prove a count bound in the other direction. Even with unlimited depth and arbitrary single-qubit Clifford gates, every preparation needs at least 36 CNOTs.
+We give a five-layer circuit with 44 CNOTs for the logical zero of the $[[23,1,7]]$ quantum Golay code in the prescribed wire order. We prove that every preparation needs at least 37 CNOTs, even with unlimited depth and arbitrary single-qubit Clifford gates.
 
 \heading{The model}
 Start with $\lvert 0\rangle^{\otimes 23}$ and use exactly those wires, without measurements or postselection. A layer consists of directed CNOTs on disjoint pairs, with any connectivity. Single-qubit Cliffords are free before, between and after layers. Let $g(D)$ be the minimum count for exact preparation up to global phase in \emph{at most} $D$ layers, or $\infty$ when impossible.
@@ -54,14 +55,14 @@ The shifts are independent by their distinct leading degrees. Thus $C^\perp$ has
 \slab{\lead{Theorem 1.} There is a circuit with exactly 44 CNOTs in five layers of widths $11,11,9,6,7$. Hence $g(5)\le44$. The construction is on page 2.
 
 \smallskip
-\lead{Theorem 2.} Every valid circuit preparing $\target$ uses at least 36 CNOTs. The proof on pages 3--7 constrains the cuts of a graph associated with the circuit. The key extra constraint comes from the overlap of two weight-seven stabilizers.}
+\lead{Theorem 2.} Every valid circuit preparing $\target$ uses at least 37 CNOTs. The proof on pages 3--11 reduces a hypothetical 36-gate circuit to a graph on ten groups. Lean checks every branch of the exclusion.}
 
 \heading{What changes for A50}
 Gülebay [2] obtained 45 gates in five layers and 43 in six. Ye [3] ruled out four layers. Theorem 1 saves one gate at the minimum depth. Gülebay's lower bound of 32 assumes Hadamards followed by CNOTs. Theorem 2 covers all circuits allowed by A50, including changes of local basis between CNOTs. Together these results give
 \[
- g(D)=\infty\ (D<5),\qquad 36\le g(5)\le44,\qquad 36\le g(D)\le43\ (D\ge6).
+ g(D)=\infty\ (D<5),\qquad 37\le g(5)\le44,\qquad 37\le g(D)\le43\ (D\ge6).
 \]
-The minimum nonidentity stabilizer weight gives the estimate of 35 on page 5. To go further we use the structure of the Golay code. Two distinct supports of weight-seven stabilizers have at most three sites in common. This rules out two local configurations in the graph and strengthens the count by one gate.
+\lead{Why 37?} Minimum stabilizer weight gives 35. Overlap of weight-seven supports gives 36. To exclude 36, we track which outputs a cut can omit individually and count overlapping neighborhoods with multiplicities. After grouping the vertices, whole-group cuts leave 43 graph cases. Splitting one tree rules out 42 of them. Splitting two at once rules out the last.
 
 Our six-layer circuit matches the earlier count. Whether 43 gates suffice in five layers or 42 suffice at any depth remains open. Both theorems are formalized in Lean 4.
 
@@ -266,7 +267,7 @@ The path $A,x,B,M$ is tight, as justified on page 7. In case 1 the star on $x,A,
 \lean{Bound.High}\quad \lean{Bound.tight_path}\quad \lean{Bound.limit_one}\quad \lean{Bound.limit_two}}
 
 \newpage
-\titleline{The final count}
+\titleline{The intermediate bound of 36}
 \heading{Checking the path and star}
 A gain of two rules out a loop by (2). Also $B$ cannot equal $x$ or $A$. Otherwise (2) on $\{x,A\}$ gives $d+d_A+4-w_A-w_B\le6$, impossible since $d_A=2+w_A$ and $w_B<d$. This argument also works for $C$. Thus the three indicated edges of the path are distinct, even if $M$ returns to an earlier vertex. For the star all three gains are two, so its three ends at $x$ also represent distinct edges.
 
@@ -296,10 +297,143 @@ Here is the full finite check. Enumerate three weights in $\{0,1,2\}$, three gai
 
 Summing (5) cancels every transfer. Since $3|V|=2E$ we get $22W\le14E$. At $m=35$ this would demand $253\le252$. In general,
 \[
- 253=11W\le7E=7(3m-69),\qquad 21m\ge736,\qquad \boxed{m\ge36}.
+ 253=11W\le7E=7(3m-69),\qquad 21m\ge736,\qquad m\ge36.
 \]
 \proofs{\lean{Bound.tight_four}\quad \lean{Bound.transfer}\quad \lean{Bound.table}\quad \lean{Bound.local_charge}\\
 \lean{Bound.sharp_density}\quad \lean{Bound.sharp_compress}\quad \lean{Bound.size_bound}\quad \lean{Bound.lower}}
+
+\newpage
+\titleline{Which outputs can a cut omit?}
+Suppose $m=36$. The cubic graph on page 4 has 39 edges, 26 used vertices and weight 23. Write $c=\delta(S)$. We strengthen the cut test by asking which outputs can be dropped \emph{one at a time} without increasing $c$.
+
+\heading{A word that must survive}
+Each edge stands for a path with $w$ attached outputs. The suppression step concatenates the two old paths with one new attachment. An internal path hides all its outputs. On a crossing path hide any initial segment from the hidden end, with each leaf on its neighbor's side. The path still crosses just once. Thus we can hide any $h$ between $I$ and $T$. Parallel edges allow independent choices.
+
+The twelve shifts have binary dot product one in every pair, including self-pairs. Their even sums thus span $C^\perp\subset C$. If $h>c$, two inputs share an encoding by page 3. Their Pauli product has a nonzero component in $C$ supported on the hidden outputs. For $h\ge c+2$, append one bit to the encoding, the parity of the $Z$ component against the first generator. A collision still exists. All twelve parities of the product's $Z$ component agree and the first is zero. Thus both components lie in $C^\perp$, and a nonzero one has weight at least eight.
+
+At most one nonzero word of $C$ fits on ten or fewer outputs. Twice the union size of two distinct nonzero supports is the sum of their weights and their XOR's weight, at least 21. Hence every smaller hidden set with more outputs than its cut cost must still contain that same word.
+
+\slab{\lead{Omission bound.} Suppose $c+2\le h\le10$ and all weights are at most $M$, with $M=1$ or $2$. At least $(h-I)/M$ crossing paths have a nonempty hidden segment. We can drop the last output of each such segment separately, leaving $h-1>c$. The forced word avoids each such output, so
+\[
+                  8+(h-I)/M\le h. \tag{6}
+\]}
+Also $h\le c+2$ for $h\le10$. If a word is forced, appending the two Pauli bits at one of its positions distinguishes all labels. Otherwise they are already distinguished. Hiding eleven outputs therefore costs at least seven, since revealing one costs at most one extra.
+
+\heading{All sets of up to six vertices}
+Sum (5) over $k$ vertices. Internal transfers cancel and an outgoing transfer satisfies $P\le8-4w$ by the table. Since the load sum is $I+T$ and crossing weight is $T-I$, we get
+\[
+ 11(I+T)\le21k+8c-4(T-I),\qquad 7I+15T\le21k+8c. \tag{7}
+\]
+For a connected set with $k\le6$, $c\le k+2$. If $c\le5$, (7) gives $22I\le166$, hence $I\le7$. By (1) and the seven-output bound, $T\le c$. Otherwise $6\le c\le8$. If $T\ge c+2$, (7) gives $7(I+c)\le96$. Thus $I+c\le13$ and $I\le c+2$. Taking $h=c+2$, $M=2$ in (6) forces $I+c\ge14$, a contradiction. So $T-c\le1$, and $T-c\le0$ for $k\le3$. This extends to disconnected sets by addition, since at most one component has four or more vertices.
+\proofs{\lean{Bound.Short.reduce}\quad \lean{Bound.Short.forced_dual}\quad \lean{Bound.Short.capacity}\quad \lean{Bound.Short.keep_eight}\\
+\lean{Bound.Short.restrict}\quad \lean{Bound.Localized.weighted}\quad \lean{Bound.Short.small_cut}}
+
+\newpage
+\titleline{Counting with vertex multiplicities}
+We need to limit two features of the cubic graph. Let $B$ count edges of weight two, and $A$ vertices at which all three weights are positive. They will give the smallest groups on page 10.
+
+\heading{Adding neighborhoods that can overlap}
+Assign nonnegative integer multiplicities $n_x$ to vertices. Put $|n|=\sum_x n_x$ and
+\[
+ F(n)=\sum_{xy}\bigl(w_{xy}\max(n_x,n_y)+2\min(n_x,n_y)\bigr)-3|n|.
+\]
+An edge is counted once, including a loop. On an indicator, $F=T-c$ by cubicity. For general $n$, sum these deficits on the sets $\{x:n_x\ge i\}$ for $i\ge1$. Each edge contributes its weight as many times as its larger multiplicity and contributes two as many times as its smaller one. The sizes of the sets sum to $|n|$. Page 8 therefore gives
+\[
+ |n|\le3\ \Longrightarrow\ F(n)\le0,\qquad
+ |n|\le6\ \Longrightarrow\ F(n)\le1.
+\]
+
+On an edge $xy$ of weight $w$, send from $y$ toward $x$ the five numbers
+\[
+ q_j=\max_{|n|\le j}\bigl(F(n)+(2-w)[n_y>n_x]\bigr),\qquad 1\le j\le5.
+\]
+Put $q_0=0$. These numbers are nonnegative and nondecreasing, with $q_3+w\le2$ and $q_5+w\le3$. There are 64 possible records $(w,q_1,\ldots,q_5)$ under these constraints.
+
+\heading{The constraints at a vertex}
+For incoming records $p,q,r$ at $x$, define $(p*q)_j=\max_{a+b=j}(p_a+q_b)$. Write $d$ for the sum of the three weights. Then
+\[
+ d+(p*q*r)_2\le3,\qquad d+(p*q*r)_5\le4. \tag{8}
+\]
+Indeed, split the budget among the three arms, add maximizing multiplicities, then add one copy of $x$. Rewrite each edge term as
+\[
+ w(n_x+n_y)+(2-w)\min(n_x,n_y).
+\]
+The linear part and vertex cost gain $d-3$. The minimum is superadditive. If one arm had $n_y>n_x$, the total at $y$ already exceeds the sum of the separate minima for this edge by at least one. Adding one copy of $x$ makes the total at $x$ do so too. This covers all claimed bonuses, including those on parallel edges. A loop never claims a strict-surplus bonus. The combined size is at most three or six, proving (8).
+
+For the outgoing record toward the first neighbor of weight $w$, reserve that edge. Use only the other two arms and the extra copy of $x$. The outgoing value at $j$ is at least
+\[
+             [d-w-1+(q*r)_{j-1}]_+ . \tag{9}
+\]
+If any maximizing arm had a surplus at the far end of the reserved edge, the minimum pays $2-w$ as above. Otherwise the extra copy gives $x$ the strict surplus, paying the same bonus in the outgoing record. For a reserved loop the minimum always pays it.
+\proofs{\lean{Bound.Short.layered}\quad \lean{Bound.Short.combine}\quad \lean{Bound.Short.loop_pay}\\
+\lean{Bound.Short.val_bound}\quad \lean{Bound.Short.star}\quad \lean{Bound.Short.send_bound}}
+
+\newpage
+\titleline{From 26 vertices to ten groups}
+\heading{A second transfer inequality}
+For each $w$, list the possible records of page 9 in increasing lexicographic order of $(q_1,\ldots,q_5)$. The table gives their prices in that order. The two lines for $w=0$ form one list of 46 entries.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cl@{}}
+\lead{$w$}&\lead{Price in record order}\\\hline
+0 & \prices{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,6,1,1,1,1}\\
+  & \prices{2,6,4,4,6,5,6,6,6,6,6,6,6,9,7,7,9,11,11,12,20,20,20}\\
+1 & \prices{0,0,0,0,0,0,0,0,0,1,1,2,10,10,10}\\
+2 & \prices{0,0,0}\\\hline
+\end{tabular}
+\end{center}
+At a vertex let $b$ count incident ends of weight two and let $a$ indicate three positive weights. For every unordered triple of records satisfying (8), compute the three outgoing records using (9) and cyclic permutations. All 28,418 triples pass the test
+\[
+ 16d+9b+12a+\sum\mathrm{price}_{\rm in}
+     \ \le\ 30+\sum\mathrm{price}_{\rm out}. \tag{10}
+\]
+For fixed weight the price is nondecreasing under componentwise increases of the five numbers. Thus (10) holds for the actual outgoing values. Summing cancels every directed price. Since the loads sum to 46,
+\[
+ 18B+12A\le30\cdot26-16\cdot46=44,\qquad \boxed{3B+2A\le7}.
+\]
+
+\heading{Group only along edges with no output}
+Subdivide each edge of weight two into two unit edges, placing the new vertex between its two attachments. A cut can now choose the output on each crossing unit edge independently. Removing the subdivision vertex cannot increase the cost, by the triangle inequality for changes of side.
+
+The graph now has $26+B$ vertices, 23 unit edges and $16+B$ edges of weight zero. In the subgraph of zero edges including isolated vertices, each tree contributes one to vertices minus edges. Each other component contributes at most zero. Thus there are at least ten trees. Keep nine separate and combine everything else into a tenth group. Using whole groups only restricts our choice of cuts.
+
+A tree of $k$ original vertices has $3k-2(k-1)=k+2$ unit-edge ends. Each subdivision vertex is an isolated tree of degree two. A tree of degree three is a single original vertex counted by $A$. The tenth group has at least the degree of a tree it contains. Give a degree-two group cost three, a degree-three group cost two and larger groups cost zero. Merging can only lower the cost. Thus the ten degrees sum to 46, are at least two, and satisfy $3n_2+2n_3\le3B+2A\le7$, where $n_i$ counts groups of degree $i$.
+
+\lead{Splitting off a leaf.} Each separate tree of degree at least four has two distinct leaves, each with two unit-edge ends. The pairs are disjoint as sets of ends. Selecting one leaf cuts just one zero edge.
+\proofs{\lean{Bound.Short.charge}\quad \lean{Bound.Short.monotone}\quad \lean{Bound.Short.density}\quad \lean{Bound.Short.expand}\\
+\lean{Bound.Short.circuit_unit}\quad \lean{Bound.Short.decompose}\quad \lean{Bound.Short.findEnds}}
+
+\newpage
+\titleline{One cut test for the last 43 cases}
+Select whole groups and, in up to two other trees, one leaf per tree. Write $k$ for the number of these leaves, $v$ for the degree sum of the whole groups plus $3k$, and $e$ for the number of internal unit edges. Then $c=v-2e$ and $T=e+c-k$.
+
+\slab{\lead{Cut test.} For $v\le23$ the following implications hold.
+\[
+ k=0,\ e\ge1\ \Longrightarrow\ v\ge8,\qquad
+ e\ge k+2\ \Longrightarrow\ v\ge2e+9. \tag{11}
+\]}
+For the first, $v<8$ would give $c<T\le6$. For the second suppose $c\le8$. If $e\le7$, take $h=\max(e,c+2)\le10$, possible since $T\ge c+2$. With $M=1$, (6) gives $e\ge8$. If $8\le e\le10$, hiding $e$ costs at least six and $v\le23$ gives $c\le7$. Then $T\ge10$, so hiding ten would require $c\ge8$. Finally $e=11$ gives $c\le1$, impossible for eleven outputs. Larger $e$ cannot occur.
+
+\heading{Exhausting the graph shapes}
+There are 205 nondecreasing degree sequences satisfying page 10. Fill successive rows of the upper triangle of the adjacency matrix, counting each diagonal loop twice toward the degree. Reject any excess degree, unattainable row sum or violation of (11). Among later vertices of equal degree with identical earlier entries, the current row can be put in decreasing order by relabeling.
+
+The whole-group checks leave 43 cases, possibly including duplicates. For each tree of degree at least four, try two disjoint pairs of incident ends. Test each pair with subsets of the other groups by (11) with $k=1$. In 42 cases at least two groups admit no such choice. Only one group can be exceptional.
+
+\heading{The last graph}
+There are five rows, four columns and an extra vertex $z$. Each row meets every column once. Three rows also meet $z$. These are all 23 edges.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\lead{Selection}&\lead{$v$}&\lead{$k$}&\lead{$e$}&\lead{$2e+9$}\\\hline
+One leaf, $z$, a column and a second row meeting $z$ & 16 & 1 & 4 & 17\\
+Two leaves using the same pair of columns, both columns & 16 & 2 & 4 & 17\\\hline
+\end{tabular}
+\end{center}
+In a row that is a tree, no leaf can pair $z$ with a column. Selecting that leaf and the three groups in the first line violates (11). At least four rows are trees, so we need eight pairs among four columns. There are only six choices. A repeated pair comes from different rows since each row meets each column once. This gives the second contradiction. Thus $m=36$ is impossible and \lead{every circuit needs at least 37 CNOTs.}
+
+The \src{lower37/Check.lean}{Lean checker} uses a lower bound on $e$, ignoring edges between selected leaves. This suffices for both tests in (11). Python proposes splits. The kernel checks both branches of each split and all 54,531 terminal contradictions, including cases discarded before a graph is complete.
+\proofs{\lean{Bound.Short.inequality}\quad \lean{Bound.Short.arrange}\quad \lean{Bound.Short.model}\\
+\lean{Bound.Check.sound}\quad \lean{Bound.Check.impossible}\quad \lean{Bound.lower37}}
 
 \newpage
 \titleline{What remains open}
@@ -332,15 +466,15 @@ In \src{Proof/Core.lean}{Ye's circuit model}, local gates are lists of $H$ and $
 
 Lean represents amplitudes by Gaussian integers, omitting the same $1/\sqrt{2}$ factor at every entry for each Hadamard. The predicate \lean{Golay.exactRay} requires a common nonzero value on all words passing the twelve checks and zero elsewhere. Restoring the omitted factors gives a unit vector, so its remaining common freedom is a phase. The definition uses the given coordinates throughout.
 
-In \texttt{A50.lean}, \lean{A50.Achievable} is the predicate $A(D,b)$ of page 8. Theorem 1 certifies a particular ordered circuit. Theorem 2 quantifies over every valid circuit with exact output. The combined theorem \lean{A50.bounds} gives the inequalities on page 1. The finite reduction and deletion tests on page 8 supply no hypotheses to either result.
+In \texttt{A50.lean}, \lean{A50.Achievable} is the predicate $A(D,b)$ of page 12. Theorem 1 certifies a particular ordered circuit. Theorem 2 quantifies over every valid circuit with exact output. The combined theorem \lean{A50.bounds} gives the inequalities on page 1. The finite reduction and deletion tests on page 12 supply no hypotheses to either result.
 
 \heading{Reproducing the checks}
-The project includes the \src{circuits/golay_44cx_d5.qasm}{OpenQASM circuit}, \src{check.py}{standalone simulator}, proof guide and verification log. The proof of 36 uses the accompanying files \texttt{Bound/Paths.lean} and \texttt{Bound/Charge.lean}. From the project root run
+The \src{lower37/Lower.lean}{proof of 37} uses only Lean 4.33.0 and its standard library. From the project root run
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
-\item \texttt{python3 check\_paper.py} to check the schedules, exact amplitudes, masks, distances and local inequalities using only the Python standard library.
-\item \texttt{./verify.sh} to build with Lean 4.33.0, check the axiom reports, replay the project modules in the kernel and check the paper's Lean references.
+\item \texttt{python3 check\_paper.py} to check the schedules, amplitudes, masks, distances, transfer inequalities and ten-group enumeration independently.
+\item \texttt{./verify.sh} to build the proofs, audit their axioms, run \texttt{leanchecker} on every module and compare the manuscript with Lean.
 \end{itemize}
-Neither theorem depends on the exploratory searches. The finite verification of (5) checks an integer inequality for every admissible local tuple.
+The \src{lower37/Certificate.lean}{certificate} is included. The kernel checks its arithmetic directly. Neither Python nor any exploratory circuit search supplies a proof assumption.
 
 \heading{Sources and credit}
 {\small
@@ -353,5 +487,5 @@ Neither theorem depends on the exploratory searches. The finite verification of 
 [4] L. Eriksson, \href{https://airr.science/papers/ARR-2026-08JXTCTVG899DR0P/ARR-2026-08JXTCTVG899DR0P-v1.pdf}{\emph{Exact Rank-Width, Universal Lower Bounds, and Certified Preparation Circuits for the $[[23,1,7]]_2$ Quantum Golay State}}, v1 (2026). This working paper reports a bound of 27 in a broader model allowing ancillas and adaptive measurements.
 \par}
 \smallskip
-{\footnotesize\color{slate}\lead{AI use.} OpenAI Codex packaged the Lean project, developed and formalized the improvement to 36, wrote this paper and ran the checks. Claude assisted with an earlier README revision.\par}
+{\footnotesize\color{slate}\lead{AI use.} OpenAI Codex packaged the Lean project, developed and formalized the lower bound of 37, wrote this paper and ran the checks. Claude assisted with an earlier README revision.\par}
 \end{document}
