@@ -19,7 +19,7 @@ The [paper](output/pdf/A50.pdf) proves both bounds. The proof of 37 starts with 
 * **Excluding 36 gates.** On pages 8–11 the [proof](lower37/SHORT.md) bounds how many small vertices can occur when edges carrying no output are contracted. It reduces the obstruction to 43 cases on ten vertices. One cut inequality rules them all out, using two tree leaves at once in the last case. The [earlier proof](lower37/README.md) checks 167,930 graphs on 26 vertices.
 * **The exact optimum remains open.** A 43-CNOT circuit in five layers or a 42-CNOT circuit at any depth would improve an upper bound. The theorem `A50.records_iff` shows that excluding both possibilities would determine the full curve. Neither exclusion is assumed or proved.
 
-The comparison is with the A50 catalogue on 19 December 2026. The [paper](output/pdf/A50.pdf) gives the references and distinguishes the circuit models.
+The comparison is with the A50 catalogue on 19 December 2026. The catalogue has since credited lower bounds of 38, [proved in Lean by Ali Can Bozkurt](https://github.com/jpbruneton/open_quantum_problems/issues/169) from the graph reduction here, and 39, by [Saturnboots’ computer search](https://github.com/Saturnboots/quantum-research-notes/tree/ca4209aba20bfb8a0f2f6e2aa917bf1738d71efe/A50-golay-logical-zero). The [paper](output/pdf/A50.pdf) gives the references and distinguishes the circuit models.
 
 ## Verification
 
