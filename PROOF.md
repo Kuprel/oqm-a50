@@ -1,6 +1,6 @@
 # Guide to the A50 proof
 
-The [paper](output/pdf/A50.pdf) has two main claims. The [catalogue](https://openquantumproblems.com/p/A50) asks whether five layers can suffice with 44 CNOTs and whether any depth can suffice with 42. The first answer is **yes**. The second question remains open. The lower bound of **37 CNOTs** holds at every depth.
+The [paper](output/pdf/A50.pdf) has two main claims. On 19 December 2026 the [catalogue](https://openquantumproblems.com/p/A50) asked whether five layers can suffice with 44 CNOTs and whether any depth can suffice with 42. The first answer is **yes**. The second question remains open. The lower bound of **37 CNOTs** holds at every depth.
 
 | Claim | Statement to inspect first | Quantifiers |
 |---|---|---|
